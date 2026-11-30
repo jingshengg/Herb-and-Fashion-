@@ -8,11 +8,12 @@
   <link rel="icon" type="image/png" href="images/company%20logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css?v=20261130-mobile-natural-flow">
   <link rel="stylesheet" href="css/events.css">
   <link rel="stylesheet" href="css/page-intro.css">
+  <link rel="stylesheet" href="css/page-banners.css?v=20261130-unified-v3">
   <script src="js/page-intro.js"></script>
 </head>
 <body id="top">
@@ -42,9 +43,13 @@
   </header>
 
   <main>
-    <header class="about-banner events-banner" aria-labelledby="events-page-title">
-      <h1 class="sr-only" id="events-page-title">Events</h1>
-      <img src="images/event%20banner.png" data-banner-zh="images/event chinese banner.png" alt="" width="1920" height="300">
+    <header class="about-banner events-banner page-banner page-banner--events" aria-labelledby="events-page-title">
+      <div class="page-banner-content">
+        <p class="page-banner-index" aria-label="Page 04"><span>04</span></p>
+        <h1 class="page-banner-title" id="events-page-title"><span lang="en">Events</span><span lang="zh-Hans">最新活动</span></h1>
+        <p class="page-banner-subtitle"><span lang="en">Connecting with communities through wellness experiences and roadshows.</span><span lang="zh-Hans">走进社区与门店，分享草本养生体验与健康活动。</span></p>
+      </div>
+      <div class="page-banner-divider" aria-hidden="true"><img class="page-banner-mark" src="images/page-banners/events-botanical.png" alt="" decoding="async"></div>
     </header>
 
     <section class="events-stage" aria-label="Event records">

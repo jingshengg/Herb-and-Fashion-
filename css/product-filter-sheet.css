@@ -184,6 +184,10 @@ html[data-language="en"] body.products-document .product-mobile-filter-trigger .
 }
 
 @media (max-width: 767px) {
+  html:has(body.products-document) { overflow-x: hidden; }
+  body.products-document,
+  body.products-document .products-page { overflow-x: hidden; }
+
   .products-document .product-category-filters { display: none !important; }
 
   .products-document .product-toolbar {
@@ -236,6 +240,50 @@ html[data-language="en"] body.products-document .product-mobile-filter-trigger .
   .product-mobile-filter-count[hidden] { display: none; }
   .products-document .product-filter-sheet { width: 100%; }
   .product-filter-sheet__title { font-size: 18px; }
+  .product-filter-sheet__search input { font-size: 16px; }
+  .product-filter-sheet__categories {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .product-filter-sheet__category-chip {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: normal;
+  }
+  .product-filter-sheet__category-chip .plain-amp,
+  .product-mobile-filter-trigger .plain-amp {
+    display: inline;
+    font-family: "Noto Serif SC", serif !important;
+    font-weight: 500;
+    letter-spacing: 0;
+    white-space: pre;
+  }
+  html[data-language="en"] body.products-document .product-filter-sheet__category-chip {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  html[data-language="en"] body.products-document .product-grid::before {
+    background-image: none !important;
+    font-size: 12.5px;
+    letter-spacing: .14em;
+  }
+  html[lang^="zh"] body.products-document .product-grid::before {
+    background-image: none !important;
+    font-size: 12.5px;
+    letter-spacing: .14em;
+  }
   .product-filter-sheet__actions { gap: 9px; }
 }
 

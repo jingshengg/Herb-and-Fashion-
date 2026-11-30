@@ -8,13 +8,14 @@
   <link rel="icon" type="image/png" href="images/company%20logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css?v=20261130-mobile-natural-flow">
   <link rel="stylesheet" href="css/page-intro.css">
   <link rel="stylesheet" href="css/product-zh-fonts.css?v=20261123-v1">
   <link rel="stylesheet" href="css/product-english-fonts.css?v=20261130-v1">
-  <link rel="stylesheet" href="css/product-filter-sheet.css?v=20261130-bottom-sheet-v1">
+  <link rel="stylesheet" href="css/product-filter-sheet.css?v=20261130-bottom-sheet-v2">
+  <link rel="stylesheet" href="css/page-banners.css?v=20261130-unified-v3">
   <script src="js/page-intro.js"></script>
 </head>
 <body id="top" class="products-document">
@@ -42,9 +43,13 @@
   </header>
 
   <main class="products-page">
-    <header class="about-banner products-page-banner" aria-labelledby="products-page-title">
-      <h1 class="sr-only" id="products-page-title">Featured Products</h1>
-      <img src="images/featured products banner.png" data-banner-zh="images/featured products chinese banner.png" alt="" width="1920" height="300" fetchpriority="high" decoding="async">
+    <header class="about-banner products-page-banner page-banner page-banner--products" aria-labelledby="products-page-title">
+      <div class="page-banner-content">
+        <p class="page-banner-index" aria-label="Page 02"><span>02</span></p>
+        <h1 class="page-banner-title" id="products-page-title"><span lang="en">Featured Products</span><span lang="zh-Hans">精选产品</span></h1>
+        <p class="page-banner-subtitle"><span lang="en">Thoughtfully crafted herbal formulations for balanced daily living.</span><span lang="zh-Hans">匠心研制的草本配方，陪伴您的日常健康生活。</span></p>
+      </div>
+      <div class="page-banner-divider" aria-hidden="true"><img class="page-banner-mark" src="images/page-banners/products-botanical.png" alt="" decoding="async"></div>
     </header>
 
     <section class="product-catalog-section" aria-label="Featured product catalogue">
@@ -102,7 +107,7 @@
         <span class="product-filter-sheet__grabber" aria-hidden="true"></span>
       </div>
       <div class="product-filter-sheet__scroll-content">
-        <h2 class="product-filter-sheet__title" id="product-filter-sheet-title" data-sheet-title>Filter &amp; Sort</h2>
+        <h2 class="product-filter-sheet__title" id="product-filter-sheet-title" data-sheet-title tabindex="-1" autofocus>Filter &amp; Sort</h2>
 
         <section class="product-filter-sheet__section" aria-labelledby="product-sheet-search-title">
           <h3 class="product-filter-sheet__section-title" id="product-sheet-search-title" data-sheet-search-title>Search products</h3>

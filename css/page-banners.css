@@ -1,0 +1,188 @@
+/* Shared bilingual title banners for the four inner pages. */
+.page-banner,
+body.products-document .page-banner {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 60px 20px 48px;
+  color: #134e4a;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgb(205 222 210 / 58%) 0%, rgb(220 231 220 / 34%) 27%, rgb(247 244 236 / 0%) 68%),
+    #f7f4ec;
+  text-align: center;
+}
+
+.page-banner-content {
+  display: flex;
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-banner-index {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #b0842a;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-banner-index::before,
+.page-banner-index::after {
+  width: 28px;
+  height: 1.2px;
+  background: currentColor;
+  content: "";
+  opacity: .72;
+}
+
+.page-banner-title {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  color: #134e4a;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.25rem, 4.8vw, 3.85rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.page-banner-title [lang="en"] {
+  display: block;
+}
+
+.page-banner-title [lang="zh-Hans"] {
+  display: none;
+}
+
+.page-banner-subtitle {
+  width: 100%;
+  max-width: 660px;
+  box-sizing: border-box;
+  margin: 16px auto 0;
+  color: #134e4a;
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 16.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  opacity: .85;
+}
+
+.page-banner-subtitle [lang="en"] {
+  display: block;
+}
+
+.page-banner-subtitle [lang="zh-Hans"] {
+  display: none;
+}
+
+html[data-language="zh"] .page-banner-title [lang="en"],
+html[data-language="zh"] .page-banner-subtitle [lang="en"] {
+  display: none;
+}
+
+html[data-language="zh"] .page-banner-title [lang="zh-Hans"] {
+  display: block;
+  font-family: "Noto Serif SC", serif;
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+html[data-language="zh"] .page-banner-subtitle [lang="zh-Hans"] {
+  display: block;
+  font-family: "LXGW WenKai TC", serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.page-banner-divider {
+  position: relative;
+  display: grid;
+  width: min(100%, 1120px);
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  margin-top: 24px;
+}
+
+.page-banner-divider::before {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgb(19 78 74 / 23%) 9%,
+    rgb(19 78 74 / 23%) calc(50% - 42px),
+    transparent calc(50% - 42px),
+    transparent calc(50% + 42px),
+    rgb(19 78 74 / 23%) calc(50% + 42px),
+    rgb(19 78 74 / 23%) 91%,
+    transparent 100%);
+  content: "";
+}
+
+.page-banner-divider .page-banner-mark {
+  position: relative;
+  width: 40px;
+  height: 38px;
+  box-sizing: content-box;
+  padding: 0 8px;
+  background: transparent;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .page-banner,
+  body.products-document .page-banner {
+    padding: 48px 20px 38px;
+  }
+
+  .page-banner-index {
+    font-size: 17px;
+  }
+
+  .page-banner-title {
+    font-size: clamp(2.25rem, 4.8vw, 3.85rem);
+  }
+
+  .page-banner-subtitle {
+    font-size: 14.5px;
+  }
+
+  html[data-language="zh"] .page-banner-title [lang="zh-Hans"] {
+    font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+  }
+
+  html[data-language="zh"] .page-banner-subtitle [lang="zh-Hans"] {
+    font-size: 15px;
+  }
+
+  .page-banner-divider {
+    margin-top: 20px;
+  }
+}

@@ -8,13 +8,14 @@
   <link rel="icon" type="image/png" href="images/company%20logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css?v=20261130-mobile-natural-flow">
   <link rel="stylesheet" href="css/page-intro.css">
   <link rel="stylesheet" href="css/about-zh-fonts.css?v=20261123-v1">
   <link rel="stylesheet" href="css/about-english-fonts.css?v=20261127-v1">
+  <link rel="stylesheet" href="css/page-banners.css?v=20261130-unified-v3">
   <script src="js/page-intro.js"></script>
 </head>
 <body id="top" class="about-page">
@@ -44,9 +45,13 @@
   </header>
 
   <main>
-    <header class="about-banner" aria-labelledby="about-page-title">
-      <h1 class="sr-only" id="about-page-title">About Us</h1>
-      <img src="images/about us banner.png" data-banner-zh="images/about us chinese banner.png" alt="">
+    <header class="about-banner page-banner page-banner--about" aria-labelledby="about-page-title">
+      <div class="page-banner-content">
+        <p class="page-banner-index" aria-label="Page 01"><span>01</span></p>
+        <h1 class="page-banner-title" id="about-page-title"><span lang="en">About Us</span><span lang="zh-Hans">关于我们</span></h1>
+        <p class="page-banner-subtitle"><span lang="en">Rooted in herbal heritage, dedicated to modern everyday wellness.</span><span lang="zh-Hans">传承草本智慧，守护现代日常健康。</span></p>
+      </div>
+      <div class="page-banner-divider" aria-hidden="true"><img class="page-banner-mark" src="images/page-banners/about-botanical.png" alt="" decoding="async"></div>
     </header>
 
     <section class="about-story" aria-label="Our company story">
