@@ -1,0 +1,85 @@
+/* English-only typography for the standalone Our Services page. */
+html[data-language="en"] body.services-document {
+  --services-english-heading-size: clamp(2.35rem, 4.5vw, 3.7rem);
+}
+
+html[data-language="en"] body.services-document .service-metric-value,
+html[data-language="en"] body.services-document .service-metric-number,
+html[data-language="en"] body.services-document .service-metric-suffix {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+html[data-language="en"] body.services-document .service-metric-label {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+html[data-language="en"] body.services-document .service-metric-note {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+html[data-language="en"] body.services-document .service-solutions-heading .eyebrow {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+html[data-language="en"] body.services-document .service-solutions-heading h2,
+html[data-language="en"] body.services-document .partners-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: var(--services-english-heading-size);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+
+html[data-language="en"] body.services-document .service-capability-card .service-card-copy h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(23px, 1.55vw, 24px);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+html[data-language="en"] body.services-document .service-capability-card .service-card-copy p {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: clamp(15.5px, 1vw, 16px);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+html[data-language="en"] body.services-document .partners-intro {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+html[data-language="en"] body.services-document .partner-region-button {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+html[data-language="en"] body.services-document .partner-carousel.is-filtered .partner-name-caption[lang="en"] {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+html[data-language="en"] body.services-document .service-metric-label :is(.ampersand-times, .plain-amp),
+html[data-language="en"] body.services-document .service-capability-card h3 :is(.ampersand-times, .plain-amp) {
+  font-family: "Noto Serif SC", serif !important;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: .02em;
+}

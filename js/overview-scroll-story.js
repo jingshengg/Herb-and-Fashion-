@@ -16,6 +16,30 @@
   const ScrollTrigger = window.ScrollTrigger;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const wideBreakpoint = 1100;
+  const scrubEase = (progress) => {
+    if (progress <= 0) return 0;
+    if (progress >= 1) return 1;
+    const x1 = .22;
+    const y1 = 1;
+    const x2 = .36;
+    const y2 = 1;
+    let low = 0;
+    let high = 1;
+    let parameter = progress;
+    for (let iteration = 0; iteration < 12; iteration += 1) {
+      parameter = (low + high) / 2;
+      const inverse = 1 - parameter;
+      const x = 3 * inverse * inverse * parameter * x1
+        + 3 * inverse * parameter * parameter * x2
+        + parameter * parameter * parameter;
+      if (x < progress) low = parameter;
+      else high = parameter;
+    }
+    const inverse = 1 - parameter;
+    return 3 * inverse * inverse * parameter * y1
+      + 3 * inverse * parameter * parameter * y2
+      + parameter * parameter * parameter;
+  };
 
   let storyTimeline = null;
   let productTitleTimeline = null;
@@ -121,6 +145,7 @@
       "overview-scroll-story-ready",
       "overview-scroll-story-ready-wide",
       "overview-scroll-story-ready-stacked",
+      "overview-scroll-story-ready-mobile-flow",
       "overview-story-active",
       "overview-scroll-story-static"
     );
@@ -131,6 +156,7 @@
         gsap?.set(glyph, { clearProps: "opacity,visibility,transform" });
       });
     });
+    if (serviceTitle) gsap?.set(serviceTitle, { clearProps: "opacity,visibility,transform" });
     if (serviceCta) gsap?.set(serviceCta, { clearProps: "opacity,visibility,transform" });
     setAccess(servicePoints.length, true);
   }
@@ -140,6 +166,11 @@
     root.classList.add("overview-scroll-story-static");
     syncDimensions();
     renderServicesTitle();
+    if (serviceTitle) {
+      serviceTitle.style.opacity = "1";
+      serviceTitle.style.transform = "none";
+      serviceTitle.style.visibility = "visible";
+    }
     [productTitle, productTagline].forEach((element) => {
       if (!element) return;
       element.style.opacity = "1";
@@ -189,24 +220,23 @@
     productTitleTimeline?.scrollTrigger?.kill();
     productTitleTimeline?.kill();
     productTitleTimeline = null;
-    if (!productTrack || !productTitle || !productTagline || mode() !== "wide") return;
+    if (!productTrack || !productTitle || !productTagline) return;
 
     productTitleTimeline = gsap.timeline({
       scrollTrigger: {
         trigger: productTrack,
-        start: "top 88%",
-        end: "top 36%",
-        scrub: true,
+        start: "top 90%",
+        once: true,
         invalidateOnRefresh: true
       }
     });
     productTitleTimeline
       .fromTo(productTitle,
-        { y: () => -Math.min(170, Math.max(105, viewportHeight() * .16)), autoAlpha: 1 },
-        { y: 0, autoAlpha: 1, ease: "none", duration: .68 }, 0)
+        { y: 18, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, ease: scrubEase, duration: .65 }, 0)
       .fromTo(productTagline,
-        { autoAlpha: 0 },
-        { autoAlpha: 1, ease: "none", duration: .24 }, .72);
+        { y: 12, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, ease: scrubEase, duration: .65 }, .08);
   }
 
   function buildStory() {
@@ -216,31 +246,39 @@
     lastMode = layout;
     lastViewportWidth = dimensions.width;
     lastViewportHeight = dimensions.height;
+    const mobileFlow = dimensions.width < 768;
     renderTypewriter();
     root.classList.add("overview-scroll-story-ready", layout === "wide"
       ? "overview-scroll-story-ready-wide"
       : "overview-scroll-story-ready-stacked");
+    if (mobileFlow) root.classList.add("overview-scroll-story-ready-mobile-flow");
 
-    // One shared pinned scene keeps the product-to-video handoff consistent at
-    // every width. Each card uses two scroll steps: a 1/3 peek, then center.
-    const coverDistance = Math.round(Math.max(300, Math.min(360, dimensions.stage * .45)));
-    const cardScrollStep = Math.round(Math.max(112, Math.min(132, dimensions.stage * .16)));
+    // Wide layouts pin the products-to-services handoff. Narrow layouts let
+    // Featured Products flow naturally, then pin only the services section.
+    // Each card uses two scroll steps: a 1/3 peek, then center.
+    const totalDistance = Math.round(dimensions.height * 3.8);
+    const coverDistance = mobileFlow
+      ? 0
+      : Math.round(Math.max(240, dimensions.stage * .42));
+    const ctaHoldDistance = Math.round(dimensions.height * .3);
+    const coverDelay = layout === "wide" || mobileFlow
+      ? 0
+      : Math.round(dimensions.stage * .14);
+    const cardScrollStep = Math.round(Math.max(
+      88,
+      (totalDistance - coverDelay - coverDistance - ctaHoldDistance) / (servicePoints.length * 2)
+    ));
     const cardTravelDistance = cardScrollStep * 2;
-    const ctaDuration = cardScrollStep;
-    // Keep one scroll step of breathing room after the CTA, then hand straight
-    // off to the following section on the next scroll.
-    const ctaHoldDistance = cardScrollStep;
-    // On shorter layouts, let the products section settle at its bottom edge
-    // before beginning the curtain reveal. Wide desktop timing stays unchanged.
-    const coverDelay = layout === "wide" ? 0 : cardScrollStep;
+    const ctaRevealStart = coverDelay + Math.round(coverDistance * .58);
+    const ctaDuration = Math.max(70, Math.round(dimensions.stage * .13));
     const pointsStart = coverDelay + coverDistance;
     const pointsEnd = cardTravelDistance * servicePoints.length;
-    const ctaStart = pointsStart + pointsEnd;
-    const totalDistance = ctaStart + ctaDuration + ctaHoldDistance;
-    const glyphDuration = Math.max(4, cardScrollStep * .035);
-    const glyphStagger = Math.round(cardScrollStep * .62);
+    const holdStart = pointsStart + pointsEnd;
+    const glyphDuration = Math.max(8, Math.min(28, Math.round(cardScrollStep * .1)));
+    const glyphStagger = Math.round(cardScrollStep * .08);
 
-    gsap.set(serviceStage, { yPercent: 100, autoAlpha: 1, force3D: true });
+    gsap.set(serviceStage, { yPercent: mobileFlow ? 0 : 100, autoAlpha: 1, force3D: true });
+    gsap.set(serviceTitle, { autoAlpha: 0, y: 12, force3D: true });
     servicePoints.forEach((point, index) => {
       gsap.set(point, { zIndex: index + 1, autoAlpha: 0, y: 0, x: 0, scale: 1, rotationZ: 0 });
       gsap.set(point.querySelectorAll(".service-type-char"), { autoAlpha: 0 });
@@ -248,15 +286,19 @@
     gsap.set(serviceCta, { autoAlpha: 0, y: 8 });
     setAccess(0, false);
 
+    const useProductPin = layout === "wide" || !mobileFlow;
+    const pinTarget = useProductPin ? productSection : serviceSection;
+    const storyTrigger = pinTarget;
+
     storyTimeline = gsap.timeline({
-      defaults: { ease: "none" },
+      defaults: { ease: scrubEase },
       scrollTrigger: {
-        trigger: productSection,
-        start: "bottom bottom",
+        trigger: storyTrigger,
+        start: useProductPin ? "bottom bottom" : () => `top top+=${headerHeight()}`,
         end: () => `+=${totalDistance}`,
-        pin: productSection,
+        pin: pinTarget,
         pinSpacing: true,
-        scrub: .65,
+        scrub: .32,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onEnter: () => {
@@ -272,21 +314,28 @@
         },
         onLeaveBack: () => {
           root.classList.remove("overview-story-active");
-          gsap.set(serviceStage, { yPercent: 100, force3D: true });
+          gsap.set(serviceStage, { yPercent: mobileFlow ? 0 : 100, force3D: true });
           setAccess(0, false);
         },
         onUpdate: (self) => {
-          const elapsed = self.progress * totalDistance - pointsStart;
+          const scrollDistance = self.progress * totalDistance;
+          const elapsed = scrollDistance - pointsStart;
           const visiblePoints = Math.max(0, Math.min(servicePoints.length,
             Math.ceil(Math.max(0, elapsed) / cardTravelDistance)));
-          setAccess(visiblePoints, elapsed >= pointsEnd + ctaDuration * .8);
+          setAccess(visiblePoints, scrollDistance >= ctaRevealStart);
         }
       }
     });
 
-    storyTimeline.fromTo(serviceStage,
-      { yPercent: 100, force3D: true },
-      { yPercent: 0, duration: coverDistance, force3D: true, immediateRender: false }, coverDelay);
+    if (!mobileFlow) {
+      storyTimeline.fromTo(serviceStage,
+        { yPercent: 100, force3D: true },
+        { yPercent: 0, duration: coverDistance, force3D: true, immediateRender: false }, coverDelay);
+    }
+    storyTimeline.fromTo([serviceTitle, serviceCta],
+      { autoAlpha: 0, y: 12, force3D: true },
+      { autoAlpha: 1, y: 0, duration: ctaDuration, force3D: true, immediateRender: false },
+      ctaRevealStart);
 
     servicePoints.forEach((point, index) => {
       const pointStart = pointsStart + cardTravelDistance * index;
@@ -298,6 +347,7 @@
           y: teaserY,
           autoAlpha: 1,
           duration: cardScrollStep,
+          ease: scrubEase,
           force3D: true,
           immediateRender: false
         }, pointStart).to(point, {
@@ -305,6 +355,7 @@
           scale: 1,
           rotationZ: 0,
           duration: cardScrollStep,
+          ease: scrubEase,
           force3D: true
         }, pointStart + cardScrollStep);
 
@@ -317,6 +368,7 @@
           scale: 1 - depth * .025,
           rotationZ: direction * depth * .65,
           duration: cardScrollStep,
+          ease: scrubEase,
           force3D: true
         }, pointStart + cardScrollStep);
       });
@@ -327,24 +379,18 @@
           autoAlpha: 1,
           duration: glyphDuration,
           stagger: { amount: glyphStagger, from: "start" },
-          ease: "none"
+          ease: scrubEase
         }, pointStart + Math.min(8, cardScrollStep * .06));
       }
     });
 
-    storyTimeline.to(serviceCta, {
-      autoAlpha: 1,
-      y: 0,
-      duration: ctaDuration,
-      force3D: true
-    }, ctaStart);
-
-    // Keep the finished scene pinned briefly after Learn More appears.
+    // Keep the finished scene pinned for a short 30vh breathing pause after
+    // the fourth card has settled, then release directly into the next section.
     const ctaHold = { progress: 0 };
     storyTimeline.to(ctaHold, {
       progress: 1,
       duration: ctaHoldDistance
-    }, ctaStart + ctaDuration);
+    }, holdStart);
 
     addProductHeadingReveal();
     ScrollTrigger.refresh();

@@ -30,6 +30,20 @@
   const next = gallery.querySelector("[data-gallery-next]");
   if (cards.length !== categoryNames.length) return;
 
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!reduceMotion.matches && "IntersectionObserver" in window) {
+    gallery.classList.add("is-entry-pending");
+    const entranceObserver = new IntersectionObserver((entries, observer) => {
+      const entry = entries[0];
+      if (!entry?.isIntersecting || entry.intersectionRatio < .1) return;
+      gallery.classList.add("is-entered");
+      observer.disconnect();
+    }, { threshold: [.1] });
+    entranceObserver.observe(gallery);
+  } else {
+    gallery.classList.add("is-entered");
+  }
+
   const measureCard = document.createElement("button");
   measureCard.type = "button";
   measureCard.className = "category-card";

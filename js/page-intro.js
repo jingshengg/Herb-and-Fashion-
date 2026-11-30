@@ -40,6 +40,7 @@
 
   const mountIntro = () => {
     if (!rootElement.classList.contains("hf-intro-pending")) return;
+    const isOverview = document.body?.classList.contains("overview-page");
 
     const intro = document.createElement("div");
     intro.className = "hf-page-intro";
@@ -92,12 +93,12 @@
 
     requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add("is-entering")));
 
-    timers.push(window.setTimeout(() => intro.classList.add("is-english-leaving"), 1500));
-    timers.push(window.setTimeout(() => intro.classList.add("is-chinese-visible"), 1900));
+    timers.push(window.setTimeout(() => intro.classList.add("is-english-leaving"), isOverview ? 1050 : 1500));
+    timers.push(window.setTimeout(() => intro.classList.add("is-chinese-visible"), isOverview ? 1250 : 1900));
     timers.push(window.setTimeout(() => {
       intro.classList.add("is-opening");
-      openingFallback = window.setTimeout(finishIntro, 1550);
-    }, 3000));
+      openingFallback = window.setTimeout(finishIntro, isOverview ? 800 : 1550);
+    }, isOverview ? 1950 : 3000));
   };
 
   if (document.readyState === "loading") {

@@ -1,0 +1,207 @@
+/* English typography for the Featured Products catalogue and product details only. */
+html[data-language="en"] body.products-document .product-category-filters,
+html[data-language="en"] body.products-document .product-category-filters .category-filter-button,
+html[data-language="en"] body.products-document .product-toolbar,
+html[data-language="en"] body.products-document .product-toolbar button,
+html[data-language="en"] body.products-document .product-toolbar label,
+html[data-language="en"] body.products-document .product-toolbar select,
+html[data-language="en"] body.products-document .product-toolbar select option,
+html[data-language="en"] body.products-document .product-toolbar input {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+html[data-language="en"] body.products-document .product-category-filters .category-filter-button {
+  font-size: 14px;
+}
+
+html[data-language="en"] body.products-document .product-sort-control label,
+html[data-language="en"] body.products-document .product-sort-control select,
+html[data-language="en"] body.products-document .product-sort-control select option,
+html[data-language="en"] body.products-document .product-toolbar input {
+  font-size: 14px;
+}
+
+html[data-language="en"] body.products-document .product-grid::before {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+
+html[data-language="en"] body.products-document .product-grid:not(.is-list-view) .product-name-primary[lang="en"] {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(15px, 1vw, 16px);
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.25;
+}
+
+html[data-language="en"] body.products-document .product-grid:not(.is-list-view) .product-name-primary--long[lang="en"] {
+  font-size: 15px;
+  line-height: 1.12;
+}
+
+html[data-language="en"] body.products-document .product-grid .product-price {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+html[data-language="en"] body.products-document .product-shopee-tooltip .product-shopee-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+html[data-language="en"] body.products-document .product-shopee-caption .product-shopee-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-back {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-copy > h1[lang="en"] {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.1;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-copy > .product-detail-secondary-name[lang="zh-Hans"] {
+  font-family: "Noto Serif SC", serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-meta,
+html[data-language="en"] body.product-detail-document .product-detail-meta > *,
+html[data-language="en"] body.product-detail-document .product-detail-price,
+html[data-language="en"] body.product-detail-document .product-detail-badges {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-badges > *,
+html[data-language="en"] body.product-detail-document .product-detail-meta-label,
+html[data-language="en"] body.product-detail-document .product-detail-license-code,
+html[data-language="en"] body.product-detail-document .product-detail-net-value {
+  font-weight: 500;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-price-currency {
+  font-weight: 500;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-price-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-function-heading-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-function-content .product-bilingual-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+html[data-language="en"] body.product-detail-document .product-accordion > summary {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+html[data-language="en"] body.product-detail-document .product-detail-panel .product-bilingual-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+html[data-language="en"] body.product-detail-document .product-nutrition-table {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+html[data-language="en"] body.product-detail-document .product-nutrition-table th {
+  font-weight: 600;
+}
+
+html[data-language="en"] body.product-detail-document .product-nutrition-table td {
+  font-weight: 400;
+}
+
+html[data-language="en"] body.product-detail-document .product-ingredients-table {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+}
+
+html[data-language="en"] body.product-detail-document .product-ingredients-table th {
+  font-weight: 600;
+}
+
+html[data-language="en"] body.product-detail-document .product-ingredient-name .product-bilingual-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+html[data-language="en"] body.product-detail-document .product-ingredient-name .product-bilingual-zh {
+  font-family: "Noto Serif SC", serif;
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+html[data-language="en"] body.product-detail-document .product-ingredient-caption .product-bilingual-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-weight: 500;
+}
+
+html[data-language="en"] body.product-detail-document .product-additional-number,
+html[data-language="en"] body.product-detail-document .product-additional-text .product-bilingual-en {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+html[data-language="en"] body.product-detail-document .product-additional-lead {
+  font-weight: 600;
+}
+
+html[data-language="en"] body.product-detail-document .product-additional-text .product-bilingual-zh {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 400;
+}
+
+html[data-language="en"] body.product-detail-document .drink-tutorial-hint-text {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .14em;
+}
+
+/* Replace the site's general ampersand face only in the specified English product labels. */
+html[data-language="en"] body.products-document .category-filter-button .ampersand-times,
+html[data-language="en"] body.products-document .product-name-primary[lang="en"] .ampersand-times,
+html[data-language="en"] body.product-detail-document .product-detail-copy > h1[lang="en"] .ampersand-times {
+  font-family: "Noto Serif SC", serif !important;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: inherit;
+}

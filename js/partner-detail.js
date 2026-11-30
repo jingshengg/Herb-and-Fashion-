@@ -1,9 +1,20 @@
 (() => {
   const logo = document.querySelector('[data-partner-logo]');
   const title = document.querySelector('[data-partner-title]');
+  const backLink = document.querySelector('.partner-detail-back');
   const locationsRoot = document.querySelector('[data-partner-locations]');
   const shopRoot = document.querySelector('[data-partner-online-shop]');
   if (!logo || !title || !locationsRoot) return;
+
+  if (backLink) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('herb-partner-return') || 'null');
+      const returnUrl = saved?.href ? new URL(saved.href, window.location.href) : null;
+      if (returnUrl && returnUrl.origin === window.location.origin && /\/services\.html$/.test(returnUrl.pathname) && returnUrl.hash === '#our-partners') {
+        backLink.href = `${returnUrl.pathname}${returnUrl.search}${returnUrl.hash}`;
+      }
+    } catch {}
+  }
 
   const logoBase = 'images/our%20partners/';
   const partners = {
@@ -129,13 +140,21 @@
       const chineseSuffix = location.name.match(/([\u3400-\u9fff]+)$/)?.[1];
       if (chineseSuffix) {
         const englishPart = location.name.slice(0, -chineseSuffix.length).trimEnd();
+        const englishName = document.createElement('span');
+        englishName.className = 'partner-location-name-en';
+        englishName.lang = 'en';
+        englishName.textContent = englishPart;
         const chinesePart = document.createElement('span');
         chinesePart.className = 'partner-location-name-zh';
         chinesePart.lang = 'zh-Hans';
         chinesePart.textContent = ` ${chineseSuffix}`;
-        branch.append(document.createTextNode(englishPart), chinesePart);
+        branch.append(englishName, chinesePart);
       } else {
-        branch.textContent = location.name;
+        const englishName = document.createElement('span');
+        englishName.className = 'partner-location-name-en';
+        englishName.lang = 'en';
+        englishName.textContent = location.name;
+        branch.append(englishName);
       }
       const fields = document.createElement('dl');
       card.append(branch, fields);

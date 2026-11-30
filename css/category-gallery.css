@@ -39,7 +39,7 @@
 .category-gallery .category-card {
   position: absolute;
   top: 50%;
-  left: calc(50% + var(--card-x, 0px));
+  left: 50%;
   display: block;
   width: min(40vw, 375px);
   min-height: 0;
@@ -62,10 +62,10 @@
   --card-lift: 0px;
   opacity: .6;
   filter: brightness(.5);
-  transform: translate(-50%, calc(-50% - var(--card-lift))) scale(1) translateZ(var(--card-depth, 0px)) rotateY(var(--card-rotate, 0deg));
+  transform: translate3d(calc(-50% + var(--card-x, 0px)), calc(-50% - var(--card-lift)), var(--card-depth, 0px)) rotateY(var(--card-rotate, 0deg));
   transform-style: preserve-3d;
-  will-change: left, width, transform, opacity, filter;
-  transition: all .8s cubic-bezier(.25, 1, .5, 1);
+  will-change: width, transform, opacity, filter;
+  transition: width .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1), opacity .65s cubic-bezier(.22, 1, .36, 1), filter .65s cubic-bezier(.22, 1, .36, 1);
 }
 
 .category-gallery .category-card::after {
@@ -102,7 +102,7 @@
   background: linear-gradient(0deg, rgb(247 244 236 / .96), rgb(247 244 236 / .78) 48%, transparent);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .35s cubic-bezier(.25, 1, .5, 1) .12s;
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1) .08s;
 }
 
 .category-card__media img {
@@ -127,8 +127,8 @@
   pointer-events: none;
   transform: translateY(12px);
   transition:
-    opacity .24s cubic-bezier(.25, 1, .5, 1) .62s,
-    transform .24s cubic-bezier(.25, 1, .5, 1) .62s;
+    opacity .65s cubic-bezier(.22, 1, .36, 1) .08s,
+    transform .65s cubic-bezier(.22, 1, .36, 1) .08s;
 }
 
 .category-card:not(.is-active) .category-card__content {
@@ -143,7 +143,7 @@
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
-  transition-delay: .62s;
+  transition-delay: .08s;
 }
 
 .category-card.is-active .category-card__media::after {

@@ -3712,3 +3712,30 @@ html[lang^="zh"] .site-header .site-menu a {
   .partner-hours-note { font-size: .9em; }
 }
 
+/* Mobile content sections should grow with their content; keep fixed viewport
+   sizing only on deliberate hero and scroll-animation stages. */
+@media (max-width: 767px) {
+  .about-story,
+  .about-storybook,
+  .about-purpose,
+  .about-footprint,
+  .services-page,
+  .service-impact,
+  .service-solutions,
+  .products-page,
+  .product-catalog-section,
+  .product-detail-page,
+  .contact-redirect {
+    height: auto;
+    min-height: 0;
+  }
+
+  .purpose-card,
+  .purpose-card-values,
+  .service-feature-card {
+    min-height: 0;
+  }
+
+  .product-detail-notice { min-height: 0; }
+}
+

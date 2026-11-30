@@ -12,15 +12,76 @@
   const searchToggle = search?.querySelector('[data-search-toggle]');
   const searchInput = search?.querySelector('[data-search-input]');
   const sortLabel = document.querySelector('[data-sort-label]');
+  const filterSheet = document.querySelector('[data-filter-sheet]');
+  const filterSheetPanel = filterSheet?.querySelector('[data-filter-sheet-panel]');
+  const filterSheetDragArea = filterSheet?.querySelector('[data-filter-sheet-drag-area]');
+  const mobileFilterOpen = document.querySelector('[data-mobile-filter-open]');
+  const mobileFilterCount = document.querySelector('[data-mobile-filter-count]');
+  const mobileSearchInput = filterSheet?.querySelector('[data-mobile-search-input]');
+  const mobileSearchClear = filterSheet?.querySelector('[data-mobile-search-clear]');
+  const mobileSortOptions = filterSheet?.querySelector('[data-mobile-sort-options]');
+  const mobileCategoryOptions = filterSheet?.querySelector('[data-mobile-category-options]');
+  const mobileFilterReset = filterSheet?.querySelector('[data-mobile-filter-reset]');
+  const mobileFilterApply = filterSheet?.querySelector('[data-mobile-filter-apply]');
+  const sheetTitle = filterSheet?.querySelector('[data-sheet-title]');
+  const sheetSearchTitle = filterSheet?.querySelector('[data-sheet-search-title]');
+  const sheetSortTitle = filterSheet?.querySelector('[data-sheet-sort-title]');
+  const sheetCategoriesTitle = filterSheet?.querySelector('[data-sheet-categories-title]');
+  const mobileFilterTriggerLabel = mobileFilterOpen?.querySelector('[data-mobile-filter-trigger-label]');
   if (!grid || !sortSelect || !products.length || !categories.length) return;
 
   let searchClearTimer = 0;
   let searchToolbarTimer = 0;
+  let sheetCloseTimer = 0;
+  let dragStartY = 0;
+  let dragCurrentY = 0;
+  let dragStartTime = 0;
+  let dragStarted = false;
+  let savedBodyOverflow = '';
 
   const categoryById = new Map(categories.map((category) => [category.id, category]));
   let currentLanguage = document.documentElement.dataset.language === 'zh' ||
     document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
   let activeCategory = null;
+
+  const mobileSortButtons = [];
+  const mobileCategoryButtons = [];
+
+  function appendAmpersandLabel(element, text) {
+    const parts = String(text).split('&');
+    element.replaceChildren(document.createTextNode(parts[0] || ''));
+    for (const part of parts.slice(1)) {
+      const ampersand = document.createElement('span');
+      ampersand.className = 'plain-amp';
+      ampersand.textContent = '&';
+      element.append(ampersand, document.createTextNode(part));
+    }
+  }
+
+  if (mobileSortOptions) {
+    [...sortSelect.options].forEach((option) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'product-filter-sheet__chip';
+      button.dataset.mobileSort = option.value;
+      button.setAttribute('aria-pressed', 'false');
+      mobileSortOptions.append(button);
+      mobileSortButtons.push(button);
+    });
+  }
+
+  if (mobileCategoryOptions) {
+    categories.forEach((category) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'product-filter-sheet__chip product-filter-sheet__category-chip';
+      button.dataset.mobileCategoryFilter = category.id;
+      button.setAttribute('aria-pressed', 'false');
+      mobileCategoryOptions.append(button);
+      mobileCategoryButtons.push(button);
+    });
+  }
+  filters.push(...mobileCategoryButtons);
 
   const cards = products.map((product, defaultOrder) => {
     const card = document.createElement('article');
@@ -114,15 +175,73 @@
 
   function updateCategoryButtons() {
     filters.forEach((button) => {
-      const category = categoryById.get(button.dataset.categoryFilter);
+      const categoryId = button.dataset.categoryFilter || button.dataset.mobileCategoryFilter;
+      const category = categoryById.get(categoryId);
       const selected = category?.id === activeCategory;
-      button.textContent = category ? category[currentLanguage] : '';
+      if (button.dataset.mobileCategoryFilter) {
+        appendAmpersandLabel(button, category ? category[currentLanguage] : '');
+      } else {
+        button.textContent = category ? category[currentLanguage] : '';
+      }
       button.classList.toggle('is-active', Boolean(selected));
       button.setAttribute('aria-pressed', String(Boolean(selected)));
       button.setAttribute('aria-label', currentLanguage === 'zh'
         ? `筛选类别：${category?.zh || ''}`
         : `Filter category: ${category?.en || ''}`);
     });
+  }
+
+  function updateMobileSortButtons() {
+    mobileSortButtons.forEach((button) => {
+      const option = [...sortSelect.options].find((item) => item.value === button.dataset.mobileSort);
+      const selected = button.dataset.mobileSort === sortSelect.value;
+      appendAmpersandLabel(button, option?.textContent || '');
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
+  function updateMobileFilterSummary(visibleCount = null) {
+    const activeCount = Number(Boolean(activeCategory)) + Number(Boolean((searchInput?.value || '').trim()));
+    if (mobileFilterCount) {
+      mobileFilterCount.textContent = String(activeCount);
+      mobileFilterCount.hidden = activeCount === 0;
+      mobileFilterOpen?.setAttribute('aria-label', currentLanguage === 'zh'
+        ? `筛选与排序${activeCount ? `，${activeCount} 项筛选已生效` : ''}`
+        : `Filter & Sort${activeCount ? `, ${activeCount} active filters` : ''}`);
+    }
+    if (mobileFilterTriggerLabel) {
+      if (currentLanguage === 'zh') mobileFilterTriggerLabel.textContent = '筛选与排序';
+      else appendAmpersandLabel(mobileFilterTriggerLabel, 'Filter & Sort');
+    }
+    if (mobileSearchInput && mobileSearchInput.value !== (searchInput?.value || '')) {
+      mobileSearchInput.value = searchInput?.value || '';
+    }
+    if (mobileSearchClear) mobileSearchClear.hidden = !(mobileSearchInput?.value || '').length;
+    if (mobileFilterApply && visibleCount !== null) {
+      mobileFilterApply.textContent = currentLanguage === 'zh'
+        ? `查看产品（${visibleCount}）`
+        : `Show Results (${visibleCount})`;
+    }
+    updateMobileSortButtons();
+  }
+
+  function updateSheetLanguage() {
+    if (sheetTitle) sheetTitle.textContent = currentLanguage === 'zh' ? '筛选与排序' : 'Filter & Sort';
+    if (sheetSearchTitle) sheetSearchTitle.textContent = currentLanguage === 'zh' ? '搜索产品' : 'Search products';
+    if (sheetSortTitle) sheetSortTitle.textContent = currentLanguage === 'zh' ? '排列方式' : 'Sort By';
+    if (sheetCategoriesTitle) sheetCategoriesTitle.textContent = currentLanguage === 'zh' ? '产品分类' : 'Categories';
+    if (mobileSearchInput) {
+      mobileSearchInput.placeholder = currentLanguage === 'zh' ? '搜索产品名称' : 'Search products';
+      mobileSearchInput.setAttribute('aria-label', currentLanguage === 'zh' ? '搜索产品名称' : 'Search product names');
+    }
+    mobileSearchClear?.setAttribute('aria-label', currentLanguage === 'zh' ? '清除搜索' : 'Clear search');
+    mobileFilterReset && (mobileFilterReset.textContent = currentLanguage === 'zh' ? '重置' : 'Reset');
+    mobileFilterApply && (mobileFilterApply.textContent = currentLanguage === 'zh' ? '查看产品' : 'Show Results');
+    if (mobileCategoryOptions) mobileCategoryOptions.setAttribute('aria-label', currentLanguage === 'zh' ? '按类别筛选产品' : 'Filter products by category');
+    if (mobileSortOptions) mobileSortOptions.setAttribute('aria-label', currentLanguage === 'zh' ? '排列产品' : 'Sort products');
+    if (filterSheetDragArea) filterSheetDragArea.setAttribute('aria-label', currentLanguage === 'zh' ? '向下拖动以关闭' : 'Drag down to close');
+    if (mobileFilterOpen) mobileFilterOpen.setAttribute('aria-label', currentLanguage === 'zh' ? '筛选与排序' : 'Filter & Sort');
   }
 
   function updateProductNames(card) {
@@ -162,6 +281,7 @@
       searchInput.setAttribute('aria-label', currentLanguage === 'zh' ? '搜索产品名称' : 'Search product names');
     }
     if (searchToggle) searchToggle.setAttribute('aria-label', currentLanguage === 'zh' ? '搜索产品' : 'Search products');
+    updateSheetLanguage();
     viewButtons.forEach((button) => {
       button.setAttribute('aria-label', currentLanguage === 'zh'
         ? (button.dataset.productView === 'grid' ? '网格视图' : '列表视图')
@@ -251,6 +371,7 @@
     });
     reorderExistingCards(ordered);
     const visibleCount = ordered.filter((card) => !card.hidden).length;
+    updateMobileFilterSummary(visibleCount);
     if (emptyState) {
       emptyState.hidden = visibleCount !== 0;
       emptyState.textContent = currentLanguage === 'zh' ? '没有符合条件的产品。' : 'No products match this selection.';
@@ -268,6 +389,118 @@
     }
     renderProducts(true);
   }
+
+  function lockPageScroll() {
+    savedBodyOverflow = document.body.style.overflow;
+    document.documentElement.classList.add('product-filter-sheet-lock');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function unlockPageScroll() {
+    document.documentElement.classList.remove('product-filter-sheet-lock');
+    document.body.style.overflow = savedBodyOverflow;
+  }
+
+  function openFilterSheet() {
+    if (!filterSheet || filterSheet.open) return;
+    window.clearTimeout(sheetCloseTimer);
+    updateSheetLanguage();
+    updateMobileFilterSummary();
+    lockPageScroll();
+    filterSheet.classList.remove('is-closing', 'is-visible');
+    filterSheet.showModal();
+    requestAnimationFrame(() => filterSheet.classList.add('is-visible'));
+  }
+
+  function closeFilterSheet(restoreFocus = true) {
+    if (!filterSheet?.open || filterSheet.classList.contains('is-closing')) return;
+    window.clearTimeout(sheetCloseTimer);
+    filterSheetPanel?.style.removeProperty('transition');
+    filterSheetPanel?.style.removeProperty('transform');
+    filterSheet.classList.remove('is-visible');
+    filterSheet.classList.add('is-closing');
+    const closeDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380;
+    sheetCloseTimer = window.setTimeout(() => {
+      if (filterSheet.open) filterSheet.close();
+      filterSheet.classList.remove('is-closing', 'is-visible');
+      unlockPageScroll();
+      if (restoreFocus) mobileFilterOpen?.focus({ preventScroll: true });
+    }, closeDelay);
+  }
+
+  function beginSheetDrag(clientY) {
+    if (!filterSheet?.open || !filterSheetPanel) return;
+    dragStarted = true;
+    dragStartY = clientY;
+    dragCurrentY = clientY;
+    dragStartTime = performance.now();
+    filterSheetPanel.style.transition = 'none';
+  }
+
+  function moveSheetDrag(clientY, event) {
+    if (!dragStarted || !filterSheetPanel) return;
+    dragCurrentY = clientY;
+    const distance = Math.max(0, dragCurrentY - dragStartY);
+    filterSheetPanel.style.transform = `translate3d(0, ${distance}px, 0)`;
+    if (distance > 0 && event?.cancelable) event.preventDefault();
+  }
+
+  function endSheetDrag(clientY) {
+    if (!dragStarted || !filterSheetPanel) return;
+    dragCurrentY = clientY;
+    const distance = Math.max(0, dragCurrentY - dragStartY);
+    const elapsed = Math.max(1, performance.now() - dragStartTime);
+    const velocity = distance / elapsed;
+    dragStarted = false;
+    if (distance > 80 || (distance > 35 && velocity > .55)) {
+      closeFilterSheet();
+      return;
+    }
+    filterSheetPanel.style.transition = '';
+    filterSheetPanel.style.removeProperty('transform');
+    window.setTimeout(() => filterSheetPanel.style.removeProperty('transition'), 380);
+  }
+
+  if (filterSheetDragArea) {
+    filterSheetDragArea.addEventListener('touchstart', (event) => {
+      if (event.touches.length === 1) beginSheetDrag(event.touches[0].clientY);
+    }, { passive: true });
+    filterSheetDragArea.addEventListener('touchmove', (event) => {
+      if (event.touches.length === 1) moveSheetDrag(event.touches[0].clientY, event);
+    }, { passive: false });
+    filterSheetDragArea.addEventListener('touchend', (event) => {
+      endSheetDrag(event.changedTouches[0]?.clientY ?? dragCurrentY);
+    }, { passive: true });
+    filterSheetDragArea.addEventListener('touchcancel', () => endSheetDrag(dragCurrentY), { passive: true });
+
+    filterSheetDragArea.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch' || event.button !== 0) return;
+      beginSheetDrag(event.clientY);
+      filterSheetDragArea.setPointerCapture?.(event.pointerId);
+    });
+    filterSheetDragArea.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'touch') moveSheetDrag(event.clientY, event);
+    });
+    filterSheetDragArea.addEventListener('pointerup', (event) => {
+      if (event.pointerType !== 'touch') endSheetDrag(event.clientY);
+    });
+    filterSheetDragArea.addEventListener('pointercancel', (event) => {
+      if (event.pointerType !== 'touch') endSheetDrag(event.clientY);
+    });
+  }
+
+  filterSheet?.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeFilterSheet();
+  });
+  filterSheet?.addEventListener('click', (event) => {
+    if (event.target === filterSheet) closeFilterSheet();
+  });
+  filterSheet?.addEventListener('close', () => {
+    window.clearTimeout(sheetCloseTimer);
+    filterSheet.classList.remove('is-closing', 'is-visible');
+    unlockPageScroll();
+  });
 
   function setSearchOpen(isOpen, restoreToggleFocus = false) {
     if (!search || !searchInput || !searchToggle) return;
@@ -293,7 +526,13 @@
     }, 350);
   }
 
-  filters.forEach((button) => button.addEventListener('click', () => setCategory(button.dataset.categoryFilter)));
+  filters.forEach((button) => button.addEventListener('click', () => {
+    setCategory(button.dataset.categoryFilter || button.dataset.mobileCategoryFilter);
+  }));
+  mobileSortButtons.forEach((button) => button.addEventListener('click', () => {
+    sortSelect.value = button.dataset.mobileSort;
+    renderProducts(true);
+  }));
   sortSelect.addEventListener('change', () => renderProducts(true));
   searchInput?.addEventListener('input', () => {
     if (searchInput.value.length === 0 && search?.classList.contains('is-open')) {
@@ -316,6 +555,30 @@
   searchToggle?.addEventListener('click', () => {
     setSearchOpen(!search?.classList.contains('is-open'), true);
   });
+  mobileFilterOpen?.addEventListener('click', openFilterSheet);
+  mobileSearchInput?.addEventListener('input', () => {
+    if (searchInput) searchInput.value = mobileSearchInput.value;
+    if (mobileSearchClear) mobileSearchClear.hidden = !mobileSearchInput.value.length;
+    renderProducts();
+  });
+  mobileSearchClear?.addEventListener('click', () => {
+    if (mobileSearchInput) mobileSearchInput.value = '';
+    if (searchInput) searchInput.value = '';
+    mobileSearchClear.hidden = true;
+    mobileSearchInput?.focus({ preventScroll: true });
+    renderProducts();
+  });
+  mobileFilterReset?.addEventListener('click', () => {
+    activeCategory = null;
+    sortSelect.value = 'default';
+    if (searchInput) searchInput.value = '';
+    if (mobileSearchInput) mobileSearchInput.value = '';
+    const url = new URL(window.location.href);
+    url.hash = '';
+    window.history.replaceState(null, '', url);
+    renderProducts(true);
+  });
+  mobileFilterApply?.addEventListener('click', () => closeFilterSheet());
   viewButtons.forEach((button) => button.addEventListener('click', () => {
     const view = button.dataset.productView;
     grid.classList.toggle('is-list-view', view === 'list');

@@ -650,7 +650,25 @@
       item.append(textElement('span', 'product-additional-number', `${number}.`));
       const text = document.createElement('div');
       text.className = 'product-additional-text';
-      appendLanguagePair(text, english, chinese);
+      const orderedLines = currentLanguage === 'zh'
+        ? [['zh-Hans', chinese], ['en', english]]
+        : [['en', english], ['zh-Hans', chinese]];
+      orderedLines.forEach(([language, value]) => {
+        if (!value) return;
+        const line = textElement('p', language === 'en' ? 'product-bilingual-en' : 'product-bilingual-zh', '', language);
+        if (language === 'en') {
+          const lead = value.match(/^(Storage Condition|Serving Suggestions|Contains)(\s*:)([\s\S]*)$/i);
+          if (lead && currentLanguage === 'en') {
+            line.append(textElement('strong', 'product-additional-lead', `${lead[1]}${lead[2]}`));
+            line.append(document.createTextNode(lead[3]));
+          } else {
+            line.textContent = value;
+          }
+        } else {
+          line.textContent = value;
+        }
+        text.append(line);
+      });
       item.append(text);
       container.append(item);
     });
@@ -704,7 +722,14 @@
     additional.panel.replaceChildren();
     renderAdditional(additional.panel);
 
-    functionHeading.textContent = currentLanguage === 'zh' ? '产品功能 · Function' : 'Function · 产品功能';
+    if (currentLanguage === 'zh') {
+      functionHeading.textContent = '产品功能 · Function';
+    } else {
+      functionHeading.replaceChildren(
+        textElement('span', 'product-detail-function-heading-en', 'Function', 'en'),
+        document.createTextNode(' · 产品功能')
+      );
+    }
     functionContent.replaceChildren();
     renderTextLines(functionContent, details.function || []);
     drinkTutorial?.updateLanguage(currentLanguage);

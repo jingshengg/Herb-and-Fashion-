@@ -641,6 +641,35 @@ html.overview-scroll-story-ready-stacked .services-learn-more {
   html[lang^="zh"].overview-scroll-story-ready-stacked .services-preview .service-item h3 { font-size: calc(.96rem + 2px); }
 }
 
+/* Overview-only entrance motion for the carousel, plus GPU layers used by the
+   pinned service scene. The carousel's card geometry stays unchanged. */
+.category-gallery.is-entry-pending {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.category-gallery.is-entry-pending.is-entered {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+html.overview-scroll-story-ready .services-story-stage,
+html.overview-scroll-story-ready .services-preview .service-item,
+html.overview-scroll-story-ready .services-preview #services-title,
+html.overview-scroll-story-ready .services-cta {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-gallery.is-entry-pending,
+  .category-gallery.is-entry-pending.is-entered {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-height: 700px) {
   html.overview-scroll-story-ready .services-copy { top: 12px; }
   html.overview-scroll-story-ready-wide .services-preview .service-list,
@@ -956,7 +985,7 @@ html.overview-scroll-story-ready-stacked .services-story-stage {
   isolation: isolate;
 }
 
-html.overview-story-active .services-story-stage {
+html.overview-story-active:not(.overview-scroll-story-ready-mobile-flow) .services-story-stage {
   position: fixed;
   z-index: 40;
   top: var(--overview-header-height);
@@ -1309,4 +1338,58 @@ html[lang^="zh"] .services-preview .services-learn-more { font-size: .82rem; }
 
 @media (max-width: 420px) {
   html[lang^="zh"] .services-preview .services-learn-more { font-size: .62rem; }
+}
+
+/* Mobile: keep Featured Products in normal document flow and size the carousel
+   by its real stage height. Only the subsequent Services animation is pinned. */
+@media (max-width: 767px) {
+  .products-preview.section {
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 56px 0 40px;
+  }
+
+  .products-intro-track,
+  .products-intro-stage,
+  .products-intro-content,
+  .products-gallery-area,
+  .category-gallery {
+    height: auto;
+    min-height: 0;
+  }
+
+  .products-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+
+  .products-preview .products-intro > p {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  .category-gallery { margin-top: 0; }
+
+  .category-gallery__viewport {
+    height: clamp(260px, 76vw, 300px);
+  }
+
+  /* The parent section is the pin target on narrow screens, so its child
+     remains in-flow and fills the below-navigation viewport exactly. */
+  html.overview-scroll-story-ready-mobile-flow .services-preview.section {
+    margin: 0;
+  }
+
+  html.overview-scroll-story-ready-mobile-flow.overview-story-active .services-story-stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: var(--overview-stage-height);
+    margin: 0;
+  }
 }

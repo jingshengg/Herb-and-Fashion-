@@ -343,7 +343,65 @@ document.addEventListener('keydown', (event) => {
     catch { return 'en'; }
   };
 
+  function preserveVisibleContactPosition() {
+    const contactSection = document.querySelector('#contact.contact-preview');
+    if (!contactSection) return null;
+
+    const initialTop = contactSection.getBoundingClientRect().top;
+    if (contactSection.getBoundingClientRect().bottom <= 0 || initialTop >= window.innerHeight) return null;
+
+    const rootStyle = document.documentElement.style;
+    const previousScrollBehavior = rootStyle.scrollBehavior;
+    rootStyle.scrollBehavior = 'auto';
+    let active = true;
+    let timeoutId = 0;
+
+    const cleanup = () => {
+      if (!active) return;
+      active = false;
+      window.clearTimeout(timeoutId);
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+        window.removeEventListener(type, cancelForUserInput);
+      });
+      rootStyle.scrollBehavior = previousScrollBehavior;
+    };
+
+    const cancelForUserInput = () => cleanup();
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+      window.addEventListener(type, cancelForUserInput, { once: true, passive: type !== 'keydown' });
+    });
+
+    const restore = () => {
+      if (!active || !contactSection.isConnected) return;
+      const offset = contactSection.getBoundingClientRect().top - initialTop;
+      if (Math.abs(offset) > 0.5) window.scrollTo(window.scrollX, window.scrollY + offset);
+    };
+
+    timeoutId = window.setTimeout(cleanup, 1800);
+    return () => {
+      restore();
+      window.requestAnimationFrame(() => {
+        restore();
+        window.requestAnimationFrame(() => {
+          restore();
+          if (document.fonts?.ready) {
+            document.fonts.ready.then(() => {
+              restore();
+              window.requestAnimationFrame(() => {
+                restore();
+                cleanup();
+              });
+            });
+          } else {
+            cleanup();
+          }
+        });
+      });
+    };
+  }
+
   function applyLanguage(language, animate = false) {
+    const restoreContactPosition = preserveVisibleContactPosition();
     const isChinese = language === 'zh';
     document.documentElement.lang = isChinese ? 'zh-Hans' : 'en';
     document.documentElement.dataset.language = language;
@@ -422,6 +480,7 @@ document.addEventListener('keydown', (event) => {
     });
 
     window.dispatchEvent(new CustomEvent('herb-language-change', { detail: { language } }));
+    restoreContactPosition?.();
   }
 
   languageButtons.forEach((button) => button.addEventListener('click', () => {
@@ -445,7 +504,10 @@ if (partnerCarousel) {
   const regionButtons = [...document.querySelectorAll('[data-region]')];
   const emptyState = partnerCarousel.querySelector('[data-partner-empty]');
   const visibleSlides = 5;
-  const selectedRegions = new Set();
+  const partnerReturnKey = 'herb-partner-return';
+  const knownRegions = new Set(regionButtons.map((button) => button.dataset.region));
+  const initialPartnerUrl = new URL(window.location.href);
+  const selectedRegions = new Set(initialPartnerUrl.searchParams.getAll('partnerRegion').filter((region) => knownRegions.has(region)));
   const updatePartnerCaptions = () => {
     const isChinese = document.documentElement.dataset.language === 'zh';
     [...items, ...clones].forEach((item) => {
@@ -459,7 +521,9 @@ if (partnerCarousel) {
       }
     });
   };
-  const clones = items.slice(0, visibleSlides).map((item) => {
+  // Repeat the full rail so the first logo is always immediately available
+  // after Arumi Health, even if viewport sizing changes how many cards fit.
+  const clones = items.map((item) => {
     const clone = item.cloneNode(true);
     clone.removeAttribute('href');
     clone.setAttribute('aria-hidden', 'true');
@@ -475,6 +539,15 @@ if (partnerCarousel) {
     window.clearTimeout(timer);
     timer = null;
     window.clearTimeout(transitionFallback);
+  };
+
+  const syncPartnerUrl = (includeSectionHash = false) => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('partnerRegion');
+    selectedRegions.forEach((region) => url.searchParams.append('partnerRegion', region));
+    if (includeSectionHash) url.hash = 'our-partners';
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+    return url;
   };
 
   const setPosition = (animate = true) => {
@@ -557,11 +630,41 @@ if (partnerCarousel) {
     const region = button.dataset.region;
     if (selectedRegions.has(region)) selectedRegions.delete(region);
     else selectedRegions.add(region);
+    syncPartnerUrl();
     render();
   }));
 
-  setPosition(false);
-  window.requestAnimationFrame(() => { setPosition(false); scheduleNextSlide(); });
+  items.forEach((item) => item.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = syncPartnerUrl(true);
+    try {
+      sessionStorage.setItem(partnerReturnKey, JSON.stringify({
+        href: `${url.pathname}${url.search}${url.hash}`,
+        scrollY: window.scrollY,
+        createdAt: Date.now(),
+      }));
+    } catch {}
+  }));
+
+  const restorePartnerPosition = () => {
+    let saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(partnerReturnKey) || 'null');
+      if (saved) sessionStorage.removeItem(partnerReturnKey);
+    } catch { return; }
+    if (!saved || !Number.isFinite(saved.scrollY) || Date.now() - saved.createdAt > 30 * 60 * 1000) return;
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const rootStyle = document.documentElement.style;
+      const originalScrollBehavior = rootStyle.scrollBehavior;
+      rootStyle.scrollBehavior = 'auto';
+      window.scrollTo(0, saved.scrollY);
+      rootStyle.scrollBehavior = originalScrollBehavior;
+    }));
+  };
+  window.addEventListener('pageshow', restorePartnerPosition);
+
+  render();
+  window.requestAnimationFrame(() => { if (!selectedRegions.size) setPosition(false); scheduleNextSlide(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearAdvanceTimer();
     else scheduleNextSlide();

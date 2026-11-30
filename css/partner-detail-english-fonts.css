@@ -1,0 +1,35 @@
+/* English-only typography for Partner Detail pages. */
+html[data-language="en"] body.partner-detail-document .partner-detail-back {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+html[data-language="en"] body.partner-detail-document .partner-detail-copy > .eyebrow {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+html[data-language="en"] body.partner-detail-document .partner-detail-copy > h1[data-partner-title][lang="en"] {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+html[data-language="en"] body.partner-detail-document .partner-location-card h2 .partner-location-name-en {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(21px, 1.35vw, 22px);
+  font-weight: 700;
+}
+
+html[data-language="en"] body.partner-detail-document .partner-location-card dd {
+  font-family: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}

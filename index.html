@@ -11,15 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261127-contact-footer-fonts">
-  <link rel="stylesheet" href="css/page-intro.css">
-  <link rel="stylesheet" href="css/category-gallery.css">
+  <link rel="stylesheet" href="css/style.css?v=20261130-mobile-natural-flow">
+  <link rel="stylesheet" href="css/page-intro.css?v=20261130-overview-smooth">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.28/dist/lenis.css">
+  <link rel="stylesheet" href="css/category-gallery.css?v=20261130-overview-smooth">
   <link rel="stylesheet" href="css/category-gallery-waves.css">
-  <link rel="stylesheet" href="css/overview-scroll-story.css">
+  <link rel="stylesheet" href="css/overview-scroll-story.css?v=20261130-mobile-natural-flow-v3">
   <link rel="stylesheet" href="css/overview-zh-fonts.css?v=20261123-v4">
-  <link rel="stylesheet" href="css/contact-typography.css?v=20261127-v1">
+  <link rel="stylesheet" href="css/contact-typography.css?v=20261130-en-v3">
   <link rel="stylesheet" href="css/overview-english-type.css?v=20261127-v4">
-  <script src="js/page-intro.js"></script>
+  <script src="js/page-intro.js?v=20261130-overview-smooth"></script>
 </head>
 <body id="top" class="overview-page">
   <header class="site-header">
@@ -52,7 +53,7 @@
     <section class="hero-scroll-section" id="overview" data-hero-scroll aria-label="Overview introduction">
       <div class="hero hero-scene" data-hero-scene aria-labelledby="hero-title">
         <div class="hero-media" aria-hidden="true">
-          <img class="hero-landscape" src="images/golden-sunset-over-rolling-tea-hills.png" alt="">
+          <img class="hero-landscape" src="images/golden-sunset-over-rolling-tea-hills.webp" alt="" fetchpriority="high" decoding="async">
           <div class="hero-mist" aria-hidden="true">
             <span class="hero-mist__bank hero-mist__bank--far"></span>
             <span class="hero-mist__bank hero-mist__bank--middle"></span>
@@ -66,7 +67,7 @@
               <path d="M0 485 C72 475 132 460 190 465 C250 468 305 482 366 489 C428 495 487 483 540 478 C598 471 655 486 713 482 C772 478 831 461 889 456 C952 451 1018 447 1081 441 C1145 435 1208 421 1268 402 C1312 388 1343 366 1364 364 C1392 362 1410 387 1434 393 C1465 399 1499 405 1536 414 L1536 1024 L0 1024 Z" />
             </clipPath>
           </defs>
-          <image href="images/golden-sunset-over-rolling-tea-hills.png" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#hero-midground-mask)" />
+            <image href="images/golden-sunset-over-rolling-tea-hills.webp" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#hero-midground-mask)" />
         </svg>
         <svg class="hero-cutout hero-foreground" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
           <defs>
@@ -74,7 +75,7 @@
               <path d="M0 739 C171 728 312 716 451 700 C590 693 725 672 858 645 C1005 614 1156 574 1295 540 C1385 520 1463 505 1536 492 L1536 1024 L0 1024 Z" />
             </clipPath>
           </defs>
-          <image href="images/golden-sunset-over-rolling-tea-hills.png" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#hero-foreground-mask)" />
+            <image href="images/golden-sunset-over-rolling-tea-hills.webp" x="0" y="0" width="1536" height="1024" preserveAspectRatio="none" clip-path="url(#hero-foreground-mask)" />
         </svg>
         <div class="hero-caption" data-hero-caption aria-hidden="true" inert>
           <p class="hero-tagline">Empowered by natural botanicals, ancient Eastern culture reclaims its place on the modern stage, radiating timeless style once again.</p>
@@ -240,11 +241,13 @@
   </footer>
   <script src="js/script.js"></script>
   <script src="js/hero-parallax.js"></script>
-  <script src="js/category-gallery.js"></script>
+  <script src="js/category-gallery.js?v=20261130-overview-smooth"></script>
   <script src="js/category-gallery-waves.js"></script>
   <script src="js/contact-mint-shader.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-  <script src="js/overview-scroll-story.js?v=20261120-gmp-wrap-v1"></script>
+  <script src="https://unpkg.com/lenis@1.3.28/dist/lenis.min.js"></script>
+  <script src="js/overview-smooth-scroll.js?v=20261130-v1"></script>
+  <script src="js/overview-scroll-story.js?v=20261130-mobile-natural-flow-v3"></script>
 </body>
 </html>
