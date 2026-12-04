@@ -54,7 +54,7 @@
 
   cards.forEach((card, index) => {
     const image = document.createElement("img");
-    image.src = `images/featured-products/${encodeURIComponent(categoryNames[index].image)}`;
+    image.src = `images/featured%20products/featured-products/${encodeURIComponent(categoryNames[index].image)}`;
     image.alt = "";
     image.loading = "lazy";
     image.decoding = "async";

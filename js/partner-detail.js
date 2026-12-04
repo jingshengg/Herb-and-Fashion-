@@ -16,7 +16,7 @@
     } catch {}
   }
 
-  const logoBase = 'images/our%20partners/';
+  const logoBase = 'images/our%20services/our%20partners/';
   const partners = {
     unicare: {
       name: 'Unicare Pharmacy', nameZh: '康民药剂行', logo: 'unicare-pharmacy.png', locations: [
@@ -180,7 +180,7 @@
       link.rel = 'noopener noreferrer';
       link.setAttribute('aria-label', copy.shopAlt);
       const image = document.createElement('img');
-      image.src = 'images/shopee%20logo.png';
+      image.src = 'images/overview/shopee%20logo.png';
       image.alt = 'Shopee';
       link.append(image);
       shopRoot.append(shopLabel, link);

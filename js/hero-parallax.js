@@ -3,6 +3,14 @@
   const scene = section?.querySelector("[data-hero-scene]");
   if (!section || !scene) return;
   const caption = scene.querySelector("[data-hero-caption]");
+  const scrollHint = scene.querySelector("[data-hero-scroll-hint]");
+
+  function syncScrollHint() {
+    if (!scrollHint) return;
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    const sectionStart = section.getBoundingClientRect().top + scrollY;
+    scrollHint.classList.toggle("is-hidden", scrollY > sectionStart + 40);
+  }
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
@@ -10,6 +18,7 @@
 
   function update() {
     frame = 0;
+    syncScrollHint();
 
     if (reduceMotion.matches) {
       scene.style.setProperty("--hero-title-shift", "0px");

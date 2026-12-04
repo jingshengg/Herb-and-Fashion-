@@ -33,7 +33,7 @@
     function addFallbackRipple(clientX, clientY, strength = 1) {
       const rect = section.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      rings.push({ x: clientX - rect.left, y: clientY - rect.top, born: performance.now(), strength });
+      rings.push({ x: clientX - rect.left, y: clientY - rect.top, born: performance.now(), strength: strength * .72 });
       while (rings.length > 10) rings.shift();
       scheduleFallback();
     }
@@ -126,8 +126,8 @@
         float cosine = cos(phase);
         float slope = cosine * 126.0 - sine * 38.0 * sign(ringDistance);
         float crest = exp(-abs(ringDistance) * 76.0) * exp(-age * 0.98) * impulse.w;
-        height += sine * envelope * 0.11;
-        gradient += radial * slope * envelope * 0.095;
+        height += sine * envelope * 0.08;
+        gradient += radial * slope * envelope * 0.068;
         shimmer += envelope * (0.48 + 0.52 * cosine) + crest * 0.45;
       }
     }

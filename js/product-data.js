@@ -62,10 +62,10 @@ window.herbProductCatalogue = [
     "name": "REVITAL ESSENCE CAPSULE",
     "chineseName": "养元复气胶囊",
     "price": 250,
-    "image": "images/Products/01-immune-support-daily-wellness/马来西亚_养元复气 Revital Essence.png",
+    "image": "images/featured products/Products/01-immune-support-daily-wellness/马来西亚_养元复气 Revital Essence.png",
     "imagesByCategory": {
-      "immune-support-daily-wellness": "images/Products/01-immune-support-daily-wellness/马来西亚_养元复气 Revital Essence.png",
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/马来西亚_养元复气 Revital Essence.png"
+      "immune-support-daily-wellness": "images/featured products/Products/01-immune-support-daily-wellness/马来西亚_养元复气 Revital Essence.png",
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_养元复气 Revital Essence.png"
     },
     "license": "MAL24066104TC",
     "detailEnabled": true,
@@ -81,9 +81,9 @@ window.herbProductCatalogue = [
     "name": "HEALTH CARE CAPSULE",
     "chineseName": "全方护康",
     "price": 408,
-    "image": "images/Products/01-immune-support-daily-wellness/Malaysia_全方护康胶囊.png",
+    "image": "images/featured products/Products/01-immune-support-daily-wellness/Malaysia_全方护康胶囊.png",
     "imagesByCategory": {
-      "immune-support-daily-wellness": "images/Products/01-immune-support-daily-wellness/Malaysia_全方护康胶囊.png"
+      "immune-support-daily-wellness": "images/featured products/Products/01-immune-support-daily-wellness/Malaysia_全方护康胶囊.png"
     },
     "license": "MALXXXXXX",
     "detailEnabled": false,
@@ -99,9 +99,9 @@ window.herbProductCatalogue = [
     "name": "COUGH EASE CAPSULE",
     "chineseName": "舒咳宁",
     "price": 150,
-    "image": "images/Products/01-immune-support-daily-wellness/马来西亚_舒咳宁 Cough Ease Capsule.png",
+    "image": "images/featured products/Products/01-immune-support-daily-wellness/马来西亚_舒咳宁 Cough Ease Capsule.png",
     "imagesByCategory": {
-      "immune-support-daily-wellness": "images/Products/01-immune-support-daily-wellness/马来西亚_舒咳宁 Cough Ease Capsule.png"
+      "immune-support-daily-wellness": "images/featured products/Products/01-immune-support-daily-wellness/马来西亚_舒咳宁 Cough Ease Capsule.png"
     },
     "license": "MAL24076070TC",
     "detailEnabled": true,
@@ -118,10 +118,10 @@ window.herbProductCatalogue = [
     "name": "CORDYCEPS RHODIOLA ROSEA CAPSULE",
     "chineseName": "虫草红景天",
     "price": 180,
-    "image": "images/Products/01-immune-support-daily-wellness/马来西亚_虫草红景天 Cordyceps Rhodiola Rosea.png",
+    "image": "images/featured products/Products/01-immune-support-daily-wellness/马来西亚_虫草红景天 Cordyceps Rhodiola Rosea.png",
     "imagesByCategory": {
-      "immune-support-daily-wellness": "images/Products/01-immune-support-daily-wellness/马来西亚_虫草红景天 Cordyceps Rhodiola Rosea.png",
-      "herbal-wellness-vitality": "images/Products/02-herbal-wellness-vitality/马来西亚_虫草红景天 Cordyceps Rhodiola Rosea.png"
+      "immune-support-daily-wellness": "images/featured products/Products/01-immune-support-daily-wellness/马来西亚_虫草红景天 Cordyceps Rhodiola Rosea.png",
+      "herbal-wellness-vitality": "images/featured products/Products/02-herbal-wellness-vitality/马来西亚_虫草红景天 Cordyceps Rhodiola Rosea.png"
     },
     "license": "MAL24066103TC",
     "detailEnabled": true,
@@ -137,9 +137,9 @@ window.herbProductCatalogue = [
     "name": "WOMEN TREASURE CAPSULE",
     "chineseName": "女人宝",
     "price": 200,
-    "image": "images/Products/02-herbal-wellness-vitality/Malaysia_女人宝.png",
+    "image": "images/featured products/Products/02-herbal-wellness-vitality/Malaysia_女人宝.png",
     "imagesByCategory": {
-      "herbal-wellness-vitality": "images/Products/02-herbal-wellness-vitality/Malaysia_女人宝.png"
+      "herbal-wellness-vitality": "images/featured products/Products/02-herbal-wellness-vitality/Malaysia_女人宝.png"
     },
     "license": "MAL24076050TC",
     "detailEnabled": true,
@@ -155,9 +155,9 @@ window.herbProductCatalogue = [
     "name": "V-STRENGTH CAPSULE",
     "chineseName": "滋肾源",
     "price": 160,
-    "image": "images/Products/02-herbal-wellness-vitality/马来西亚_滋肾源 V-Strength Capsule.png",
+    "image": "images/featured products/Products/02-herbal-wellness-vitality/马来西亚_滋肾源 V-Strength Capsule.png",
     "imagesByCategory": {
-      "herbal-wellness-vitality": "images/Products/02-herbal-wellness-vitality/马来西亚_滋肾源 V-Strength Capsule.png"
+      "herbal-wellness-vitality": "images/featured products/Products/02-herbal-wellness-vitality/马来西亚_滋肾源 V-Strength Capsule.png"
     },
     "license": "MAL24066102TC",
     "detailEnabled": true,
@@ -174,10 +174,10 @@ window.herbProductCatalogue = [
     "name": "HARMONY WELLNESS CAPSULE",
     "chineseName": "疏衡方",
     "price": 160,
-    "image": "images/Products/02-herbal-wellness-vitality/疏衡方.png",
+    "image": "images/featured products/Products/02-herbal-wellness-vitality/疏衡方.png",
     "imagesByCategory": {
-      "herbal-wellness-vitality": "images/Products/02-herbal-wellness-vitality/疏衡方.png",
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/疏衡方.png"
+      "herbal-wellness-vitality": "images/featured products/Products/02-herbal-wellness-vitality/疏衡方.png",
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/疏衡方.png"
     },
     "license": "MALXXXXXXXXTC",
     "detailEnabled": true,
@@ -193,12 +193,12 @@ window.herbProductCatalogue = [
     "name": "PAIN RELIEF",
     "chineseName": "舒痛",
     "price": 250,
-    "image": "images/Products/03-circulation-metabolic-wellness/马来西亚_舒痛 Pain Relief.png",
+    "image": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_舒痛 Pain Relief.png",
     "imagesByCategory": {
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/马来西亚_舒痛 Pain Relief.png"
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_舒痛 Pain Relief.png"
     },
     "license": "MAL24066134TC",
-    "detailEnabled": true,
+    "detailEnabled": false,
     "productType": "capsule"
   },
   {
@@ -211,9 +211,9 @@ window.herbProductCatalogue = [
     "name": "RESTORE CAPSULE",
     "chineseName": "复修源",
     "price": 200,
-    "image": "images/Products/03-circulation-metabolic-wellness/马来西亚_复修源 Restore Capsule.png",
+    "image": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_复修源 Restore Capsule.png",
     "imagesByCategory": {
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/马来西亚_复修源 Restore Capsule.png"
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_复修源 Restore Capsule.png"
     },
     "license": "MAL24046068TC",
     "detailEnabled": true,
@@ -229,9 +229,9 @@ window.herbProductCatalogue = [
     "name": "PERILLA OIL SOFT GEL CAPSULE",
     "chineseName": "紫苏油软胶囊",
     "price": 200,
-    "image": "images/Products/03-circulation-metabolic-wellness/马来西亚_紫苏油 Perilla Oil Soft Gel.png",
+    "image": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_紫苏油 Perilla Oil Soft Gel.png",
     "imagesByCategory": {
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/马来西亚_紫苏油 Perilla Oil Soft Gel.png"
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_紫苏油 Perilla Oil Soft Gel.png"
     },
     "license": "MAL24066139TC",
     "detailEnabled": true,
@@ -248,10 +248,10 @@ window.herbProductCatalogue = [
     "name": "HAWTHORN CASSIA SEED+ CAPSULE",
     "chineseName": "山楂决明子+胶囊",
     "price": 150,
-    "image": "images/Products/03-circulation-metabolic-wellness/马来西亚_山楂决明子+ Hawthorn Cassia Seed+.png",
+    "image": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_山楂决明子+ Hawthorn Cassia Seed+.png",
     "imagesByCategory": {
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/马来西亚_山楂决明子+ Hawthorn Cassia Seed+.png",
-      "digestive-nutritional-wellness": "images/Products/05-digestive-nutritional-wellness/马来西亚_山楂决明子+ Hawthorn Cassia Seed+.png"
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_山楂决明子+ Hawthorn Cassia Seed+.png",
+      "digestive-nutritional-wellness": "images/featured products/Products/05-digestive-nutritional-wellness/马来西亚_山楂决明子+ Hawthorn Cassia Seed+.png"
     },
     "license": "MAL24086053TC",
     "detailEnabled": true,
@@ -267,9 +267,9 @@ window.herbProductCatalogue = [
     "name": "NATTO COMPLEX CAPSULE",
     "chineseName": "纳豆复方胶囊",
     "price": 160,
-    "image": "images/Products/03-circulation-metabolic-wellness/马来西亚_纳豆复方 Natto Complex Capsule.png",
+    "image": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_纳豆复方 Natto Complex Capsule.png",
     "imagesByCategory": {
-      "circulation-metabolic-wellness": "images/Products/03-circulation-metabolic-wellness/马来西亚_纳豆复方 Natto Complex Capsule.png"
+      "circulation-metabolic-wellness": "images/featured products/Products/03-circulation-metabolic-wellness/马来西亚_纳豆复方 Natto Complex Capsule.png"
     },
     "license": "MAL24056119TC",
     "detailEnabled": true,
@@ -285,12 +285,12 @@ window.herbProductCatalogue = [
     "name": "LONG MU JIANG HUANG+ CAPSULE",
     "chineseName": "龙牡姜黄+胶囊",
     "price": 180,
-    "image": "images/Products/04-bone-joint-mobility-wellness/龙牡姜黄.png",
+    "image": "images/featured products/Products/04-bone-joint-mobility-wellness/龙牡姜黄.png",
     "imagesByCategory": {
-      "bone-joint-mobility-wellness": "images/Products/04-bone-joint-mobility-wellness/龙牡姜黄.png"
+      "bone-joint-mobility-wellness": "images/featured products/Products/04-bone-joint-mobility-wellness/龙牡姜黄.png"
     },
     "license": "MAL24086065TC",
-    "detailEnabled": true,
+    "detailEnabled": false,
     "productType": "capsule"
   },
   {
@@ -303,9 +303,9 @@ window.herbProductCatalogue = [
     "name": "CALCIUM COLLAGEN+ CAPSULE",
     "chineseName": "钙质胶原+",
     "price": 160,
-    "image": "images/Products/04-bone-joint-mobility-wellness/钙质胶原+.png",
+    "image": "images/featured products/Products/04-bone-joint-mobility-wellness/钙质胶原+.png",
     "imagesByCategory": {
-      "bone-joint-mobility-wellness": "images/Products/04-bone-joint-mobility-wellness/钙质胶原+.png"
+      "bone-joint-mobility-wellness": "images/featured products/Products/04-bone-joint-mobility-wellness/钙质胶原+.png"
     },
     "license": "MAL24016066NC",
     "detailEnabled": true,
@@ -321,9 +321,9 @@ window.herbProductCatalogue = [
     "name": "SEAWEED CALCIUM+ CAPSULE",
     "chineseName": "红藻钙+",
     "price": 160,
-    "image": "images/Products/04-bone-joint-mobility-wellness/Malaysia_红藻钙.png",
+    "image": "images/featured products/Products/04-bone-joint-mobility-wellness/Malaysia_红藻钙.png",
     "imagesByCategory": {
-      "bone-joint-mobility-wellness": "images/Products/04-bone-joint-mobility-wellness/Malaysia_红藻钙.png"
+      "bone-joint-mobility-wellness": "images/featured products/Products/04-bone-joint-mobility-wellness/Malaysia_红藻钙.png"
     },
     "license": "MAL26106077NC",
     "detailEnabled": true,
@@ -340,10 +340,10 @@ window.herbProductCatalogue = [
     "name": "TURMERIC RHIZOME & ROOT CORE FORMULA CAPSULE",
     "chineseName": "姜黄郁金元方",
     "price": 300,
-    "image": "images/Products/04-bone-joint-mobility-wellness/Malaysia_姜黄郁金.png",
+    "image": "images/featured products/Products/04-bone-joint-mobility-wellness/Malaysia_姜黄郁金.png",
     "imagesByCategory": {
-      "bone-joint-mobility-wellness": "images/Products/04-bone-joint-mobility-wellness/Malaysia_姜黄郁金.png",
-      "digestive-nutritional-wellness": "images/Products/05-digestive-nutritional-wellness/Malaysia_姜黄郁金.png"
+      "bone-joint-mobility-wellness": "images/featured products/Products/04-bone-joint-mobility-wellness/Malaysia_姜黄郁金.png",
+      "digestive-nutritional-wellness": "images/featured products/Products/05-digestive-nutritional-wellness/Malaysia_姜黄郁金.png"
     },
     "license": "MALXXXXXXXXTC",
     "detailEnabled": false,
@@ -359,9 +359,9 @@ window.herbProductCatalogue = [
     "name": "ALOE PREBIOTIC",
     "chineseName": "芦荟益生原",
     "price": 230,
-    "image": "images/Products/05-digestive-nutritional-wellness/芦荟益生原.png",
+    "image": "images/featured products/Products/05-digestive-nutritional-wellness/芦荟益生原.png",
     "imagesByCategory": {
-      "digestive-nutritional-wellness": "images/Products/05-digestive-nutritional-wellness/芦荟益生原.png"
+      "digestive-nutritional-wellness": "images/featured products/Products/05-digestive-nutritional-wellness/芦荟益生原.png"
     },
     "license": "MAL24016058NC",
     "detailEnabled": true,
@@ -377,9 +377,9 @@ window.herbProductCatalogue = [
     "name": "INNER BALANCE ESSENCE CAPSULE",
     "chineseName": "清衡方",
     "price": 170,
-    "image": "images/Products/05-digestive-nutritional-wellness/Malaysia_清衡方.png",
+    "image": "images/featured products/Products/05-digestive-nutritional-wellness/Malaysia_清衡方.png",
     "imagesByCategory": {
-      "digestive-nutritional-wellness": "images/Products/05-digestive-nutritional-wellness/Malaysia_清衡方.png"
+      "digestive-nutritional-wellness": "images/featured products/Products/05-digestive-nutritional-wellness/Malaysia_清衡方.png"
     },
     "license": "MAL24046067TC",
     "detailEnabled": true,
@@ -395,9 +395,9 @@ window.herbProductCatalogue = [
     "name": "EYE HEALTH CAPSULE",
     "chineseName": "明眸胶囊",
     "price": 160,
-    "image": "images/Products/06-daily-wellness-antioxidant-care/马来西亚_明眸胶囊 Eye Health Capsule.png",
+    "image": "images/featured products/Products/06-daily-wellness-antioxidant-care/马来西亚_明眸胶囊 Eye Health Capsule.png",
     "imagesByCategory": {
-      "daily-wellness-antioxidant-care": "images/Products/06-daily-wellness-antioxidant-care/马来西亚_明眸胶囊 Eye Health Capsule.png"
+      "daily-wellness-antioxidant-care": "images/featured products/Products/06-daily-wellness-antioxidant-care/马来西亚_明眸胶囊 Eye Health Capsule.png"
     },
     "license": "MAL24036091TC",
     "detailEnabled": true,
@@ -413,9 +413,9 @@ window.herbProductCatalogue = [
     "name": "GRAPE SEED EXTRACT 300MG CAPSULE",
     "chineseName": "葡萄籽萃取物胶囊",
     "price": 130,
-    "image": "images/Products/06-daily-wellness-antioxidant-care/葡萄籽萃取物.png",
+    "image": "images/featured products/Products/06-daily-wellness-antioxidant-care/葡萄籽萃取物.png",
     "imagesByCategory": {
-      "daily-wellness-antioxidant-care": "images/Products/06-daily-wellness-antioxidant-care/葡萄籽萃取物.png"
+      "daily-wellness-antioxidant-care": "images/featured products/Products/06-daily-wellness-antioxidant-care/葡萄籽萃取物.png"
     },
     "license": "MAL26106132TC",
     "detailEnabled": true,
@@ -431,9 +431,9 @@ window.herbProductCatalogue = [
     "name": "NATURAL SLEEP EASE CAPSULE",
     "chineseName": "舒眠方胶囊",
     "price": 160,
-    "image": "images/Products/07-relaxation-rest-support/马来西亚_舒眠方 Natural Sleep Ease Capsule.png",
+    "image": "images/featured products/Products/07-relaxation-rest-support/马来西亚_舒眠方 Natural Sleep Ease Capsule.png",
     "imagesByCategory": {
-      "relaxation-rest-support": "images/Products/07-relaxation-rest-support/马来西亚_舒眠方 Natural Sleep Ease Capsule.png"
+      "relaxation-rest-support": "images/featured products/Products/07-relaxation-rest-support/马来西亚_舒眠方 Natural Sleep Ease Capsule.png"
     },
     "license": "MAL24076069TC",
     "detailEnabled": true,
@@ -449,9 +449,9 @@ window.herbProductCatalogue = [
     "name": "BUPLEURUM COMPLEX CAPSULE",
     "chineseName": "柴胡复方",
     "price": 180,
-    "image": "images/Products/07-relaxation-rest-support/Malaysia_柴胡复方.png",
+    "image": "images/featured products/Products/07-relaxation-rest-support/Malaysia_柴胡复方.png",
     "imagesByCategory": {
-      "relaxation-rest-support": "images/Products/07-relaxation-rest-support/Malaysia_柴胡复方.png"
+      "relaxation-rest-support": "images/featured products/Products/07-relaxation-rest-support/Malaysia_柴胡复方.png"
     },
     "license": "MAL24076049TC",
     "detailEnabled": true,
@@ -467,9 +467,9 @@ window.herbProductCatalogue = [
     "name": "BLACK WALNUT DRINK MIX",
     "chineseName": "七黑核桃粉",
     "price": 45,
-    "image": "images/Products/08-wellness-drink-mixes/代餐_七黑核桃粉.png",
+    "image": "images/featured products/Products/08-wellness-drink-mixes/代餐_七黑核桃粉.png",
     "imagesByCategory": {
-      "wellness-drink-mixes": "images/Products/08-wellness-drink-mixes/代餐_七黑核桃粉.png"
+      "wellness-drink-mixes": "images/featured products/Products/08-wellness-drink-mixes/代餐_七黑核桃粉.png"
     },
     "license": "",
     "detailEnabled": true,
@@ -485,9 +485,9 @@ window.herbProductCatalogue = [
     "name": "FOUR HERBS YAM DRINK MIX",
     "chineseName": "山药四神粉",
     "price": 57,
-    "image": "images/Products/08-wellness-drink-mixes/代餐_山药四神粉.png",
+    "image": "images/featured products/Products/08-wellness-drink-mixes/代餐_山药四神粉.png",
     "imagesByCategory": {
-      "wellness-drink-mixes": "images/Products/08-wellness-drink-mixes/代餐_山药四神粉.png"
+      "wellness-drink-mixes": "images/featured products/Products/08-wellness-drink-mixes/代餐_山药四神粉.png"
     },
     "license": "",
     "detailEnabled": true,
@@ -503,9 +503,9 @@ window.herbProductCatalogue = [
     "name": "RED GOJI DRINK MIX",
     "chineseName": "枸杞五红粉",
     "price": 45,
-    "image": "images/Products/08-wellness-drink-mixes/代餐_枸杞五红粉.png",
+    "image": "images/featured products/Products/08-wellness-drink-mixes/代餐_枸杞五红粉.png",
     "imagesByCategory": {
-      "wellness-drink-mixes": "images/Products/08-wellness-drink-mixes/代餐_枸杞五红粉.png"
+      "wellness-drink-mixes": "images/featured products/Products/08-wellness-drink-mixes/代餐_枸杞五红粉.png"
     },
     "license": "",
     "detailEnabled": true,
@@ -521,9 +521,9 @@ window.herbProductCatalogue = [
     "name": "SNOWY YAM DRINK MIX",
     "chineseName": "山药雪花片",
     "price": 60,
-    "image": "images/Products/08-wellness-drink-mixes/代餐_山药雪花片.png",
+    "image": "images/featured products/Products/08-wellness-drink-mixes/代餐_山药雪花片.png",
     "imagesByCategory": {
-      "wellness-drink-mixes": "images/Products/08-wellness-drink-mixes/代餐_山药雪花片.png"
+      "wellness-drink-mixes": "images/featured products/Products/08-wellness-drink-mixes/代餐_山药雪花片.png"
     },
     "license": "",
     "detailEnabled": true,
@@ -539,9 +539,9 @@ window.herbProductCatalogue = [
     "name": "WHITE ALMOND DRINK MIX",
     "chineseName": "杏仁七白饮",
     "price": 53,
-    "image": "images/Products/08-wellness-drink-mixes/代餐_杏仁七白饮.png",
+    "image": "images/featured products/Products/08-wellness-drink-mixes/代餐_杏仁七白饮.png",
     "imagesByCategory": {
-      "wellness-drink-mixes": "images/Products/08-wellness-drink-mixes/代餐_杏仁七白饮.png"
+      "wellness-drink-mixes": "images/featured products/Products/08-wellness-drink-mixes/代餐_杏仁七白饮.png"
     },
     "license": "",
     "detailEnabled": true,
