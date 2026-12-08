@@ -3799,3 +3799,52 @@ html[data-language="zh"] .hero-scroll-hint__zh { display: inline; }
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll-hint__arrow { animation: none; opacity: .7; }
 }
+
+/* Mobile Featured Products cabinet width and drawer fit. */
+@media (max-width: 767px) {
+  .products-document .product-catalog-container,
+  .products-document .product-grid {
+    box-sizing: border-box;
+  }
+
+  .products-document .product-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    width: 100%;
+  }
+
+  .products-document .product-grid > .product-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    aspect-ratio: auto;
+  }
+
+  .products-document .product-grid > .product-card > .product-card-link {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    justify-self: stretch;
+  }
+
+  .products-document .product-grid:not(.is-list-view) > .product-card > .product-card-link {
+    grid-template-rows: minmax(260px, 80vw) auto;
+  }
+
+  .products-document .product-grid:not(.is-list-view) .product-media,
+  .products-document .product-grid:not(.is-list-view) .product-card-info {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .products-document .product-grid:not(.is-list-view) .product-card-info {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: 7px minmax(65px, auto) 20px;
+    padding-bottom: 18px;
+  }
+}
