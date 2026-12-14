@@ -93,7 +93,7 @@
         name: 'Shine Pharmacy',
         address: 'Sublot 13, Ground Floor, Song Plaza, Jalan Song, 93350 Kuching, Sarawak',
         hours: ['Monday to Sunday 8.30 am-9.30 pm'],
-        contact: '0164169553'
+        contact: '016-4169553'
       }]
     },
     'arumi-health': {
@@ -105,7 +105,22 @@
     en: { address: 'Address', hours: 'Operating Hours', contact: 'Contact', soon: 'Partner information will be available soon.', shop: 'Online Shop', shopAlt: 'Shop Arumi Health Malaysia on Shopee' },
     zh: { address: '地址', hours: '营业时间', contact: '联系电话', soon: '合作伙伴资料将于稍后提供。', shop: '线上购物平台', shopAlt: '在 Shopee 选购 Arumi Health Malaysia' }
   };
-  const partner = partners[new URLSearchParams(window.location.search).get('partner')] || partners.unicare;
+  const partnerId = new URLSearchParams(window.location.search).get('partner');
+  if (!Object.hasOwn(partners, partnerId)) {
+    logo.closest('.partner-detail-logo')?.remove();
+    const note = document.createElement('p');
+    note.className = 'partner-profile-note';
+    locationsRoot.replaceChildren(note);
+    const showUnavailable = (language) => {
+      note.textContent = language === 'zh'
+        ? '找不到这家合作伙伴的资料。请返回合作伙伴列表。'
+        : 'Partner information could not be found. Please return to Our Partners.';
+    };
+    showUnavailable(document.documentElement.dataset.language);
+    window.addEventListener('herb-language-change', (event) => showUnavailable(event.detail.language));
+    return;
+  }
+  const partner = partners[partnerId];
   logo.src = logoBase + partner.logo;
   logo.alt = partner.name + ' logo';
 
