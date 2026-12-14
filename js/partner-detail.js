@@ -87,6 +87,15 @@
         contact: '082-255169'
       }]
     },
+    'shine-pharmacy': {
+      name: 'Shine Pharmacy', logo: 'shine%20pharmacy.jpeg',
+      locations: [{
+        name: 'Shine Pharmacy',
+        address: 'Sublot 13, Ground Floor, Song Plaza, Jalan Song, 93350 Kuching, Sarawak',
+        hours: ['Monday to Sunday 8.30 am-9.30 pm'],
+        contact: '0164169553'
+      }]
+    },
     'arumi-health': {
       name: 'Arumi Health Malaysia', logo: 'arumi%20health.png', locations: [], shop: 'https://my.shp.ee/2XUXYXj8'
     }
