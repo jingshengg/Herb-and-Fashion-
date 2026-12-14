@@ -54,7 +54,7 @@
       ]
     },
     'olive-pharmacy': {
-      name: 'Olive Pharmacy Serian', nameZh: '欧良药剂行', nameZhWithEn: true, logo: 'olive-pharmacy.png', locations: [
+      name: 'Olive Pharmacy Serian', nameZh: '欧良药剂行', logo: 'olive-pharmacy.png', locations: [
         { name: 'Olive Pharmacy Serian', address: '95 Serian Bazaar, Serian, 94700', hours: ['8:00am - 6:30pm'], contact: '0173099887' }
       ]
     },    'ij-pharmacy': {
@@ -78,6 +78,15 @@
         { name: 'Han Fang Chinese Physician and Acupuncturist 新汉方中医诊所', address: 'No 126 H, Ground Floor Green Heights Commercial Centre, Lorong Lapangan Terbang 2, 93250 Kuching, Sarawak, Malaysia.', hours: ['8:30am - 12:30pm', '1:30pm – 6:00 pm'], hoursNote: '(except Sunday)', contact: '017-807 6699' }
       ]
     },
+    'new-earth-organic': {
+      name: 'New Earth Organic Company', nameZh: '纽尔有机', logo: 'new%20earth%20organic.jpg',
+      locations: [{
+        name: 'New Earth Organic Company 纽尔有机',
+        address: 'No. 169, Jalan Padungan, 93100 Kuching, Sarawak',
+        hours: ['Monday to Friday 8.30 am-6 pm', 'Saturday 9 am-2 pm', 'Sunday Closed'],
+        contact: '082-255169'
+      }]
+    },
     'arumi-health': {
       name: 'Arumi Health Malaysia', logo: 'arumi%20health.png', locations: [], shop: 'https://my.shp.ee/2XUXYXj8'
     }
@@ -93,7 +102,7 @@
 
   const updateTitle = (language) => {
     const showChinese = language === 'zh' && Boolean(partner.nameZh);
-    if (showChinese && partner.nameZhWithEn) {
+    if (showChinese) {
       const englishName = document.createElement('span');
       englishName.className = 'partner-detail-title-en';
       englishName.lang = 'en';
@@ -108,10 +117,10 @@
       title.lang = 'en';
       return;
     }
-    title.textContent = showChinese ? partner.nameZh : partner.name;
-    title.classList.toggle('partner-detail-title-zh', showChinese);
+    title.textContent = partner.name;
+    
     title.classList.remove('partner-detail-title-bilingual');
-    title.lang = showChinese ? 'zh-Hans' : 'en';
+    title.lang = 'en';
   };
 
   const appendField = (card, label, values, note = '') => {
@@ -158,24 +167,13 @@
       card.className = 'partner-location-card';
       const branch = document.createElement('h2');
       const chineseSuffix = location.name.match(/([\u3400-\u9fff]+)$/)?.[1];
-      if (chineseSuffix) {
-        const englishPart = location.name.slice(0, -chineseSuffix.length).trimEnd();
-        const englishName = document.createElement('span');
-        englishName.className = 'partner-location-name-en';
-        englishName.lang = 'en';
-        englishName.textContent = englishPart;
-        const chinesePart = document.createElement('span');
-        chinesePart.className = 'partner-location-name-zh';
-        chinesePart.lang = 'zh-Hans';
-        chinesePart.textContent = ` ${chineseSuffix}`;
-        branch.append(englishName, chinesePart);
-      } else {
-        const englishName = document.createElement('span');
-        englishName.className = 'partner-location-name-en';
-        englishName.lang = 'en';
-        englishName.textContent = location.name;
-        branch.append(englishName);
-      }
+      const useChinese = language === 'zh' && Boolean(chineseSuffix);
+      const branchName = document.createElement('span');
+      branchName.className = useChinese ? 'partner-location-name-zh' : 'partner-location-name-en';
+      branchName.lang = useChinese ? 'zh-Hans' : 'en';
+      branchName.textContent = useChinese ? chineseSuffix
+        : location.name.slice(0, location.name.length - (chineseSuffix?.length || 0)).trimEnd();
+      branch.append(branchName);
       const fields = document.createElement('dl');
       card.append(branch, fields);
       appendField(card, copy.address, [location.address]);
