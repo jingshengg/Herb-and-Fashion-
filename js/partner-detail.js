@@ -53,7 +53,11 @@
         { name: 'Bio Health Chinese Medical Centre', address: 'Lot 10387 Sublot 23 Ground Floor, Panovel Commercial Centre, Q5A, Kampung Kenyalang Park, 93300 Kuching, Sarawak, Malaysia.', hours: ['Mon-Sat 8:00am – 4:30pm (except Sunday)', 'Wed 8:00am – 11:30am'], contact: '018-255 9121' }
       ]
     },
-    'ij-pharmacy': {
+    'olive-pharmacy': {
+      name: 'Olive Pharmacy Serian', nameZh: '欧良药剂行', nameZhWithEn: true, logo: 'olive-pharmacy.png', locations: [
+        { name: 'Olive Pharmacy Serian', address: '95 Serian Bazaar, Serian, 94700', hours: ['8:00am - 6:30pm'], contact: '0173099887' }
+      ]
+    },    'ij-pharmacy': {
       name: 'IJ Pharmacy', logo: 'ij-pharmacy.png', locations: [
         { name: 'IJ Pharmacy', address: '20, Jalan Gangsa 1, Taman Gunung Pulai, 81000 Kulai, Johor, Malaysia.', hours: ['10:00am - 8:00pm'], contact: '07-665 1619' }
       ]
@@ -88,9 +92,25 @@
   logo.alt = partner.name + ' logo';
 
   const updateTitle = (language) => {
-    const showChinese = language === 'zh' && partner.nameZh;
+    const showChinese = language === 'zh' && Boolean(partner.nameZh);
+    if (showChinese && partner.nameZhWithEn) {
+      const englishName = document.createElement('span');
+      englishName.className = 'partner-detail-title-en';
+      englishName.lang = 'en';
+      englishName.textContent = partner.name;
+      const chineseName = document.createElement('span');
+      chineseName.className = 'partner-detail-title-zh';
+      chineseName.lang = 'zh-Hans';
+      chineseName.textContent = partner.nameZh;
+      title.replaceChildren(englishName, document.createTextNode(' '), chineseName);
+      title.classList.remove('partner-detail-title-zh');
+      title.classList.add('partner-detail-title-bilingual');
+      title.lang = 'en';
+      return;
+    }
     title.textContent = showChinese ? partner.nameZh : partner.name;
-    title.classList.toggle('partner-detail-title-zh', Boolean(showChinese));
+    title.classList.toggle('partner-detail-title-zh', showChinese);
+    title.classList.remove('partner-detail-title-bilingual');
     title.lang = showChinese ? 'zh-Hans' : 'en';
   };
 

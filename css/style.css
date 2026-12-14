@@ -3848,3 +3848,10 @@ html[data-language="zh"] .hero-scroll-hint__zh { display: inline; }
     padding-bottom: 18px;
   }
 }
+
+.partner-detail-copy h1.partner-detail-title-bilingual .partner-detail-title-zh {
+  font-family: "LXGW WenKai TC", "PingFang SC", serif;
+  font-size: .82em;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
