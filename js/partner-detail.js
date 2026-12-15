@@ -94,6 +94,20 @@
         address: 'Sublot 13, Ground Floor, Song Plaza, Jalan Song, 93350 Kuching, Sarawak',
         hours: ['Monday to Sunday 8.30 am-9.30 pm'],
         contact: '016-4169553'
+      }, {
+        name: 'Shine Pharmacy (Kuching International Airport)',
+        address: 'Departure Hall Kuching International Airport, 93250 Kuching, Sarawak',
+        hours: ['Monday to Sunday 6 am-10 pm'],
+        contact: '012-716 9553'
+      }]
+    },
+    'love-organic-house': {
+      name: 'Love Organic House', nameZh: '爱心有机坊', logo: 'Love%20Organic%20House%20Banner.png',
+      locations: [{
+        name: 'Love Organic House 爱心有机坊',
+        address: 'Ground Floor, 79, Lot 9923, Jalan Lapangan Terbang, Sedc Woodhouse, 93350 Kuching, Sarawak',
+        hours: ['Monday to Friday 9.30 am-6.30 pm', 'Saturday 10.30 am-6.00 pm', 'Sunday Closed'],
+        contact: ['013-936 5288', '017-866 5288']
       }]
     },
     'arumi-health': {
@@ -202,7 +216,7 @@
       card.append(branch, fields);
       appendField(card, copy.address, [location.address]);
       appendField(card, copy.hours, location.hours, location.hoursNote);
-      appendField(card, copy.contact, location.contact ? [location.contact] : []);
+      appendField(card, copy.contact, [location.contact].flat().filter(Boolean));
       locationsRoot.append(card);
     });
     if (!partner.locations.length && !partner.shop) {
